@@ -24,7 +24,7 @@ const Footer = async () => {
         <div className="flex flex-col sm:flex-row sm:justify-between gap-40">
           <div>
             <div className="flex justify-center items-center sm:text-left">
-              <img className="mb-10" src="/assets/icon/Logo_main.svg" alt="Billede af Night Club logo" width={150} />
+              <img className="mb-10" src="/assets/icon/Logo_main.svg" alt="Billede af Night Club logo" width={180} />
             </div>
             <div className="text-center mb-8 sm:text-left">
               <h3 className="text-(--color-pink)!">LOCATION</h3>
@@ -88,11 +88,11 @@ const Footer = async () => {
           </div>
 
           <div className="sm:order-first sm:text-left">
-            <p className="text-(--color-neutrals-200)!">Night Club All Rights Reserved</p>
+            <p className="text-(--color-neutrals-100)!">Night Club All Rights Reserved</p>
           </div>
 
           <div className="sm:text-right">
-            <p className="text-(--color-neutrals-200)!">Copyright © NightClub</p>
+            <p className="text-(--color-neutrals-100)!">Copyright © NightClub</p>
           </div>
         </div>
       </div>
