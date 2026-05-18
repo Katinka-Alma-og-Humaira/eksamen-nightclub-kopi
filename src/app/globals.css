@@ -69,6 +69,8 @@ body {
     color: var(--color-neutrals-200);
   }
 
+}
+
   {/* AI til swiper styling */}
   .swiper-pagination-bullet {
     background: white !important;
@@ -81,7 +83,6 @@ body {
   .swiper-pagination-bullet-active {
     background: var(--color-pink) !important;
   }
-}
 
 #popup {
   translate: -100% 0;
