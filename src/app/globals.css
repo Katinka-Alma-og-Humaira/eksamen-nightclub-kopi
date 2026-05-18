@@ -69,9 +69,17 @@ body {
     color: var(--color-neutrals-200);
   }
 
-  .swiper .swiper-button-next,
-  .swiper .swiper-button-prev {
-    color: var(--color-neutrals-200);
+  {/* AI til swiper styling */}
+  .swiper-pagination-bullet {
+    background: white !important;
+    opacity: 1 !important;
+    width: 10px !important;
+    height: 10px !important;
+    border-radius: 0 !important;
+  }
+
+  .swiper-pagination-bullet-active {
+    background: var(--color-pink) !important;
   }
 }
 
