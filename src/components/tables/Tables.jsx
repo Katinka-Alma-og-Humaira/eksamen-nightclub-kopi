@@ -2,119 +2,62 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 
-const TableSwiper = () => {
+const tables = [
+  { number: 1, type: "small", img: "/assets/table/table_1.png" },
+  { number: 2, type: "small", img: "/assets/table/table_1.png" },
+  { number: 3, type: "medium", img: "/assets/table/table_2.png" },
+  { number: 4, type: "small", img: "/assets/table/table_1.png" },
+  { number: 5, type: "large", img: "/assets/table/table_3.png" },
+  { number: 6, type: "small", img: "/assets/table/table_1.png" },
+  { number: 7, type: "small", img: "/assets/table/table_1.png" },
+  { number: 8, type: "medium", img: "/assets/table/table_2.png" },
+  { number: 9, type: "small", img: "/assets/table/table_1.png" },
+  { number: 10, type: "large", img: "/assets/table/table_3.png" },
+  { number: 11, type: "small", img: "/assets/table/table_1.png" },
+  { number: 12, type: "small", img: "/assets/table/table_1.png" },
+  { number: 13, type: "medium", img: "/assets/table/table_2.png" },
+  { number: 14, type: "small", img: "/assets/table/table_1.png" },
+  { number: 15, type: "large", img: "/assets/table/table_3.png" },
+];
+
+const Tables = ({ reservations = [], selectedTable, onSelectTable }) => {
+  const isBooked = (number) => reservations.some((r) => String(r.table) === String(number));
+
   return (
     <>
-      {/* Mobil - Swiper */}
       <div className="md:hidden">
-        <p className="flex justify-center mb-10">Swipe for at booke bord!</p>
+        <p className="text-center mb-6">Swipe to select a table</p>
         <Swiper spaceBetween={20} slidesPerView={1.2} centeredSlides={true}>
-          <SwiperSlide>
-            <img src="/assets/table/table_1.png" alt="lille bord" className="w-40 mx-auto" />
-            <p className="text-white text-center mt-4">Bord til 2-4 personer</p>
-            <select className="mt-3 w-[170px] block mx-auto bg-black text-white border border-white rounded p-2">
-              <option value="">Vælg bordnr</option>
-              <option value="1">Bord 1</option>
-              <option value="2">Bord 2</option>
-              <option value="4">Bord 4</option>
-              <option value="6">Bord 6</option>
-              <option value="7">Bord 7</option>
-              <option value="9">Bord 9</option>
-              <option value="11">Bord 11</option>
-              <option value="12">Bord 12</option>
-              <option value="14">Bord 14</option>
-            </select>
-          </SwiperSlide>
-
-          <SwiperSlide>
-            <img src="/assets/table/table_2.png" alt="mellem bord" className="w-40 mx-auto" />
-            <p className="text-white text-center mt-4">Bord til 3-6 personer</p>
-            <select className="mt-3 w-[170px] mx-auto block bg-black text-white border border-white rounded p-2">
-              <option value="">Vælg bordnr</option>
-              <option value="3">Bord 3</option>
-              <option value="8">Bord 8</option>
-              <option value="13">Bord 13</option>
-            </select>
-          </SwiperSlide>
-
-          <SwiperSlide>
-            <img src="/assets/table/table_3.png" alt="stort bord" className="w-40 mx-auto" />
-            <p className="text-white text-center mt-4">Bord til 5-8 personer</p>
-            <select className="mt-3 w-[170px] mx-auto block bg-black text-white border border-white rounded p-2">
-              <option value="">Vælg bordnr</option>
-              <option value="5">Bord 5</option>
-              <option value="10">Bord 10</option>
-              <option value="15">Bord 15</option>
-            </select>
-          </SwiperSlide>
+          {tables.map((table) => {
+            const booked = isBooked(table.number);
+            const selected = selectedTable === table.number;
+            return (
+              <SwiperSlide key={table.number}>
+                <button disabled={booked} onClick={() => onSelectTable(table.number)} className={`w-full text-center ${booked ? "opacity-40" : ""} ${selected ? "ring-2 ring-[var(--color-pink)]" : ""}`}>
+                  <img src={table.img} alt={`Table ${table.number}`} className="w-40 mx-auto" />
+                  <p className="mt-2">Table {table.number}</p>
+                  <p className="text-xs">{booked ? "Booked" : selected ? "Selected" : "Free"}</p>
+                </button>
+              </SwiperSlide>
+            );
+          })}
         </Swiper>
       </div>
 
-      {/* Desktop - Grid */}
       <div className="hidden md:grid grid-cols-5 gap-4">
-        <div className="relative">
-          <img src="/assets/table/table_1.png" alt="table" className="w-full" />
-          <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">1</span>
-        </div>
-        <div className="relative">
-          <img src="/assets/table/table_1.png" alt="table" className="w-full" />
-          <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">2</span>
-        </div>
-        <div className="relative">
-          <img src="/assets/table/table_2.png" alt="table" className="w-full" />
-          <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">3</span>
-        </div>
-        <div className="relative">
-          <img src="/assets/table/table_1.png" alt="table" className="w-full" />
-          <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">4</span>
-        </div>
-        <div className="relative">
-          <img src="/assets/table/table_3.png" alt="table" className="w-full" />
-          <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">5</span>
-        </div>
-        <div className="relative">
-          <img src="/assets/table/table_1.png" alt="table" className="w-full" />
-          <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">6</span>
-        </div>
-        <div className="relative">
-          <img src="/assets/table/table_1.png" alt="table" className="w-full" />
-          <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">7</span>
-        </div>
-        <div className="relative">
-          <img src="/assets/table/table_2.png" alt="table" className="w-full" />
-          <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">8</span>
-        </div>
-        <div className="relative">
-          <img src="/assets/table/table_1.png" alt="table" className="w-full" />
-          <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">9</span>
-        </div>
-        <div className="relative">
-          <img src="/assets/table/table_3.png" alt="table" className="w-full" />
-          <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">10</span>
-        </div>
-        <div className="relative">
-          <img src="/assets/table/table_1.png" alt="table" className="w-full" />
-          <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">11</span>
-        </div>
-        <div className="relative">
-          <img src="/assets/table/table_1.png" alt="table" className="w-full" />
-          <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">12</span>
-        </div>
-        <div className="relative">
-          <img src="/assets/table/table_2.png" alt="table" className="w-full" />
-          <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">13</span>
-        </div>
-        <div className="relative">
-          <img src="/assets/table/table_1.png" alt="table" className="w-full" />
-          <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">14</span>
-        </div>
-        <div className="relative">
-          <img src="/assets/table/table_3.png" alt="table" className="w-full" />
-          <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">15</span>
-        </div>
+        {tables.map((table) => {
+          const booked = isBooked(table.number);
+          const selected = selectedTable === table.number;
+          return (
+            <button key={table.number} disabled={booked} onClick={() => onSelectTable(table.number)} className={`relative ${booked ? "opacity-40 cursor-not-allowed" : "cursor-pointer"} ${selected ? "ring-2 ring-[var(--color-pink)]" : ""}`}>
+              <img src={table.img} alt={`Table ${table.number}`} className="w-full" />
+              <span className="absolute inset-0 flex items-center justify-center text-white font-bold">{table.number}</span>
+            </button>
+          );
+        })}
       </div>
     </>
   );
 };
 
-export default TableSwiper;
+export default Tables;
