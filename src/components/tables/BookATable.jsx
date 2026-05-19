@@ -12,14 +12,15 @@ const reservationSchema = z.object({
   eventId: z.number().min(1, "Please select an event"),
 });
 
-const BookATable = ({ events, selectedTable, preselectedEventId, onReservationSuccess }) => {
+// ændret: tilføjet onEventChange prop
+const BookATable = ({ events, selectedTable, selectedEventFromBookNow, onReservationSuccess, onEventChange }) => {
   const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
     table: selectedTable ? String(selectedTable) : "",
     guests: "",
-    eventId: preselectedEventId ?? "",
+    eventId: selectedEventFromBookNow ?? "",
     comment: "",
   });
   const [errors, setErrors] = useState({});
@@ -58,7 +59,7 @@ const BookATable = ({ events, selectedTable, preselectedEventId, onReservationSu
       if (res.ok) {
         setStatus("success");
         onReservationSuccess?.();
-        setForm({ name: "", email: "", phone: "", table: "", guests: "", eventId: "" });
+        setForm({ name: "", email: "", phone: "", table: "", guests: "", eventId: "", comment: "" });
         setErrors({});
       } else {
         setStatus("error");
@@ -70,6 +71,10 @@ const BookATable = ({ events, selectedTable, preselectedEventId, onReservationSu
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+    // ændret: kalder onEventChange når brugeren skifter event i dropdown
+    if (e.target.name === "eventId") {
+      onEventChange?.(Number(e.target.value));
+    }
   };
 
   const inputClass = "w-full px-4 py-3 border-2 border-[var(--color-neutrals-200)] bg-transparent placeholder-[var(--color-neutrals-200)] focus:outline-none focus:ring-2 focus:ring-[var(--color-neutrals-200)]";
@@ -81,7 +86,6 @@ const BookATable = ({ events, selectedTable, preselectedEventId, onReservationSu
           <input name="name" placeholder="Name" value={form.name} onChange={handleChange} className={inputClass} />
           {errors.name && <p className="mt-1 text-red-400">{errors.name}</p>}
         </div>
-
         <div>
           <input name="email" placeholder="Email" value={form.email} onChange={handleChange} className={inputClass} />
           {errors.email && <p className="mt-1 text-red-400">{errors.email}</p>}
@@ -101,7 +105,7 @@ const BookATable = ({ events, selectedTable, preselectedEventId, onReservationSu
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <select name="eventId" value={form.eventId} onChange={handleChange} disabled={!!preselectedEventId} className={`${inputClass} text-[var(--color-neutrals-200)]`}>
+          <select name="eventId" value={form.eventId} onChange={handleChange} disabled={!!selectedEventFromBookNow} className={`${inputClass} text-[var(--color-neutrals-200)]`}>
             <option value="" disabled className="bg-black">
               Choose Night
             </option>
@@ -123,7 +127,7 @@ const BookATable = ({ events, selectedTable, preselectedEventId, onReservationSu
         </div>
       </div>
 
-      <textarea name="comment" placeholder="Your Comment" className={`${inputClass} resize-y min-h-[160px]`} />
+      <textarea name="comment" placeholder="Your Comment" value={form.comment} onChange={handleChange} className={`${inputClass} resize-y min-h-[160px]`} />
 
       {status === "success" && <p className="text-green-400">Reservation confirmed! See you at Night Club.</p>}
       {status === "error" && <p className="text-red-400">Something went wrong. Please try again.</p>}

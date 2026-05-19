@@ -1,6 +1,7 @@
+import { Suspense } from "react";
 import BookATableClient from "@/components/tables/BookATableClient";
 
-const BookATablePage = async ({ searchParams }) => {
+const BookATableContent = async ({ searchParams }) => {
   const resolvedParams = await searchParams;
   const eventId = resolvedParams?.eventId ? Number(resolvedParams.eventId) : null;
 
@@ -11,6 +12,14 @@ const BookATablePage = async ({ searchParams }) => {
   const reservations = await reservationsRes.json();
 
   return <BookATableClient events={events} reservations={reservations} selectedEventFromBookNow={eventId} />;
+};
+
+const BookATablePage = ({ searchParams }) => {
+  return (
+    <Suspense fallback={<div>Loading Tables...</div>}>
+      <BookATableContent searchParams={searchParams} />
+    </Suspense>
+  );
 };
 
 export default BookATablePage;

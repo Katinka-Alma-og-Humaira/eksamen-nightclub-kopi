@@ -20,8 +20,10 @@ const tables = [
   { number: 15, type: "large", img: "/assets/table/table_3.png" },
 ];
 
-const Tables = ({ reservations = [], selectedTable, onSelectTable }) => {
-  const isBooked = (number) => reservations.some((r) => String(r.table) === String(number));
+// ændret: tilføjet eventId prop
+const Tables = ({ reservations = [], selectedTable, onSelectTable, eventId }) => {
+  // ændret: filtrerer nu også på eventId
+  const isBooked = (number) => reservations.some((r) => String(r.table) === String(number) && Number(r.eventId) === Number(eventId));
 
   return (
     <>
