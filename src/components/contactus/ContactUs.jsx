@@ -1,11 +1,12 @@
 "use client";
 import { z } from "zod";
 import { useState } from "react";
+import Button from "@/components/Button";
 
 const contactSchema = z.object({
-  name: z.string().min(2, "Navn skal være mindst 2 tegn"),
-  email: z.string().email("Ugyldig e-mailadresse"),
-  message: z.string().min(10, "Beskeden skal være mindst 5 tegn"),
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Invalid email address"),
+  message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
 const ContactUs = () => {
@@ -30,32 +31,32 @@ const ContactUs = () => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const inputClass = "w-full px-4 py-3 border border-white bg-transparent placeholder-white focus:outline-none focus:ring-2 focus:ring-white";
+  const inputClass = "w-full px-4 py-3 border-2 border-[var(--color-neutrals-200)] bg-transparent placeholder-[var(--color-neutrals-200)] focus:outline-none focus:ring-2 focus:ring-[var(--color-neutrals-200)]";
 
   return (
-    <section className="max-w-xl mx-auto px-4 py-16">
+    <section className="max-w-xl mx-auto px-4 py-16 text-[var(--color-neutrals-200)]">
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div>
-          <input name="name" placeholder="Navn" onChange={handleChange} className={inputClass} />
-          {errors.name && <p className="text-red-400 text-sm mt-1">{errors.name}</p>}
+          <input name="name" placeholder="Name" onChange={handleChange} className={inputClass} />
+          {errors.name && <p className="mt-1">{errors.name}</p>}
         </div>
 
         <div>
-          <input name="email" placeholder="E-mail" onChange={handleChange} className={inputClass} />
-          {errors.email && <p className="text-red-400 text-sm mt-1">{errors.email}</p>}
+          <input name="email" placeholder="Email" onChange={handleChange} className={inputClass} />
+          {errors.email && <p className="mt-1">{errors.email}</p>}
         </div>
 
         <div className="relative">
-          <textarea name="message" placeholder="Besked" rows={5} onChange={handleChange} className={inputClass} />
+          <textarea name="message" placeholder="Message" rows={5} onChange={handleChange} className={inputClass} />
           <div className="absolute bottom-4 right-1 w-4 border-t-2 border-white rotate-130" />
           <div className="absolute bottom-5 right-1 w-6 border-t-2 border-white rotate-130" />
-          {errors.message && <p className="text-red-400 text-sm mt-1">{errors.message}</p>}
+          {errors.message && <p className="mt-1">{errors.message}</p>}
         </div>
 
         <div className="flex justify-end">
-          <button type="submit" className="px-10 py-3 cursor-pointer border-t border-b border-white w-fit text-white">
-            Send
-          </button>
+          <Button type="submit" variant="whiteTopBottom">
+            SEND
+          </Button>
         </div>
       </form>
     </section>
