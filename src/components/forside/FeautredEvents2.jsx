@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
+import Button from "@/components/Button";
 
 const FeautredEvents2 = ({ feauturedevents }) => {
   return (
@@ -32,6 +33,19 @@ const FeautredEvents2 = ({ feauturedevents }) => {
             </motion.div>
 
             <motion.div
+              className="absolute bottom-45 left-0 right-0 flex justify-center"
+              variants={{
+                rest: { opacity: 0, y: -40 },
+                hover: { opacity: 1, y: 0 },
+              }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+            >
+              <Button variant="pinkGradiant" href={`/detail-event/${event.slug}`}>
+                BOOK NOW
+              </Button>
+            </motion.div>
+
+            <motion.div
               className="absolute top-0 left-0 bg-[var(--color-pink)] w-25 h-25"
               variants={{
                 rest: { y: -200, opacity: 0 },
@@ -44,7 +58,7 @@ const FeautredEvents2 = ({ feauturedevents }) => {
             <motion.div
               className="absolute bottom-0 right-0 bg-[var(--color-pink)] w-25 h-25"
               variants={{
-                rest: { y: 200, opacity: 0 }, // starter nedenfor
+                rest: { y: 200, opacity: 0 },
                 hover: { y: 60, opacity: 1 },
               }}
               transition={{ duration: 0.3, ease: "easeOut" }}
@@ -62,7 +76,6 @@ const FeautredEvents2 = ({ feauturedevents }) => {
                 })
                 .replace(/\b\w/, (c) => c.toUpperCase())}
             </h4>
-            {/*fundet fra research og ai */}
           </div>
         </motion.div>
       ))}
