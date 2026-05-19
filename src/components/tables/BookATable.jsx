@@ -3,36 +3,68 @@ import { z } from "zod";
 import { useState } from "react";
 import Button from "@/components/Button";
 
-const contactSchema = z.object({
+const reservationSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Invalid email address"),
   phone: z.string().min(8, "Phone number must be at least 8 characters"),
-  tableNumber: z.number().min(1, "Please select a table number"),
-  guests: z.number().min(1, "There must be at least 1 guest"),
-  event: z.string().min(1, "Please select an evening"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
+  table: z.string().min(1, "Please select a table"),
+  guests: z.string().min(1, "Please enter number of guests"),
+  eventId: z.number().min(1, "Please select an event"),
 });
 
-const BookATable = ({ events }) => {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", tableNumber: "", guests: "", event: "", message: "" });
+const BookATable = ({ events, selectedTable, preselectedEventId, onReservationSuccess }) => {
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    table: selectedTable ? String(selectedTable) : "",
+    guests: "",
+    eventId: preselectedEventId ?? "",
+    comment: "",
+  });
   const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState(null);
 
-  const handleSubmit = (e) => {
+  const tableValue = selectedTable ? String(selectedTable) : form.table;
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const parsed = {
       ...form,
-      tableNumber: Number(form.tableNumber),
-      guests: Number(form.guests),
+      table: tableValue,
+      eventId: Number(form.eventId),
     };
-    const resultat = contactSchema.safeParse(parsed);
-    if (resultat.success) {
-      console.log("data godkendt", resultat.data);
-    } else {
+
+    const resultat = reservationSchema.safeParse(parsed);
+    if (!resultat.success) {
       const feltFejl = {};
       resultat.error.issues.forEach((err) => {
         feltFejl[err.path[0]] = err.message;
       });
       setErrors(feltFejl);
+      return;
+    }
+
+    const selectedEvent = events.find((e) => e.id === Number(form.eventId));
+    const date = selectedEvent?.doorsOpen || selectedEvent?.date;
+
+    try {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/reservations`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...parsed, date }),
+      });
+
+      if (res.ok) {
+        setStatus("success");
+        onReservationSuccess?.();
+        setForm({ name: "", email: "", phone: "", table: "", guests: "", eventId: "" });
+        setErrors({});
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
     }
   };
 
@@ -43,67 +75,65 @@ const BookATable = ({ events }) => {
   const inputClass = "w-full px-4 py-3 border-2 border-[var(--color-neutrals-200)] bg-transparent placeholder-[var(--color-neutrals-200)] focus:outline-none focus:ring-2 focus:ring-[var(--color-neutrals-200)]";
 
   return (
-    <section className="max-w-xl mx-auto px-4 py-16 text-[var(--color-neutrals-200)]">
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <div>
-          {/* ✅ ÆNDRET: dansk → engelsk */}
-          <input name="name" placeholder="Name" onChange={handleChange} className={inputClass} />
-          {errors.name && <p className="mt-1">{errors.name}</p>}
+          <input name="name" placeholder="Name" value={form.name} onChange={handleChange} className={inputClass} />
+          {errors.name && <p className="mt-1 text-red-400">{errors.name}</p>}
         </div>
 
         <div>
-          <input name="email" placeholder="Email" onChange={handleChange} className={inputClass} />
-          {errors.email && <p className="mt-1">{errors.email}</p>}
+          <input name="email" placeholder="Email" value={form.email} onChange={handleChange} className={inputClass} />
+          {errors.email && <p className="mt-1 text-red-400">{errors.email}</p>}
         </div>
+      </div>
 
+      <div className="grid grid-cols-2 gap-4">
         <div>
-          <input name="phone" placeholder="Phone number" onChange={handleChange} className={inputClass} />
-          {errors.phone && <p className="mt-1">{errors.phone}</p>}
+          <input name="table" placeholder="Table number" value={tableValue} readOnly className={inputClass} />
+          {errors.table && <p className="mt-1 text-red-400">{errors.table}</p>}
         </div>
-
-        <div className="flex gap-4">
-          <div className="flex-1">
-            <input name="tableNumber" type="number" placeholder="Table number" onChange={handleChange} className={inputClass} />
-            {errors.tableNumber && <p className="mt-1">{errors.tableNumber}</p>}
-          </div>
-          <div className="flex-1">
-            <input name="guests" type="number" placeholder="Number of guests" onChange={handleChange} className={inputClass} />
-            {errors.guests && <p className="mt-1">{errors.guests}</p>}
-          </div>
-        </div>
-
         <div>
-          <select name="event" onChange={handleChange} className={`${inputClass} text-[var(--color-neutrals-200)]`}>
-            <option value="" disabled selected className="bg-black">
-              Select an evening
+          <input name="guests" type="number" placeholder="Number of guests" value={form.guests} onChange={handleChange} className={inputClass} />
+          {errors.guests && <p className="mt-1 text-red-400">{errors.guests}</p>}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 gap-4">
+        <div>
+          <select name="eventId" value={form.eventId} onChange={handleChange} disabled={!!preselectedEventId} className={`${inputClass} text-[var(--color-neutrals-200)]`}>
+            <option value="" disabled className="bg-black">
+              Choose Night
             </option>
             {events?.map((event) => (
-              <option key={event.id} value={event.slug} className="bg-black">
+              <option key={event.id} value={event.id} className="bg-black">
                 {event.title} —{" "}
-                {new Date(event.date).toLocaleDateString("en-GB", {
+                {new Date(event.date).toLocaleDateString("en-EN", {
                   day: "2-digit",
                   month: "long",
                 })}
               </option>
             ))}
           </select>
-          {errors.event && <p className="mt-1">{errors.event}</p>}
+          {errors.eventId && <p className="mt-1 text-red-400">{errors.eventId}</p>}
         </div>
+        <div>
+          <input name="phone" placeholder="Your Contact Number" value={form.phone} onChange={handleChange} className={inputClass} />
+          {errors.phone && <p className="mt-1 text-red-400">{errors.phone}</p>}
+        </div>
+      </div>
 
-        <div className="relative">
-          <textarea name="message" placeholder="Message" rows={5} onChange={handleChange} className={inputClass} />
-          <div className="absolute bottom-4 right-1 w-4 border-t-2 border-white rotate-130" />
-          <div className="absolute bottom-5 right-1 w-6 border-t-2 border-white rotate-130" />
-          {errors.message && <p className="mt-1">{errors.message}</p>}
-        </div>
+      <textarea name="comment" placeholder="Your Comment" className={`${inputClass} resize-y min-h-[160px]`} />
 
-        <div className="flex justify-end">
-          <Button type="submit" variant="whiteTopBottom">
-            SEND
-          </Button>
-        </div>
-      </form>
-    </section>
+      {status === "success" && <p className="text-green-400">Reservation confirmed! See you at Night Club.</p>}
+      {status === "error" && <p className="text-red-400">Something went wrong. Please try again.</p>}
+
+      <div className="flex justify-end">
+        <Button type="submit" variant="whiteTopBottom">
+          RESERVE
+        </Button>
+      </div>
+    </form>
   );
 };
 
