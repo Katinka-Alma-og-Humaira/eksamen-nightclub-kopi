@@ -12,7 +12,6 @@ const reservationSchema = z.object({
   eventId: z.number().min(1, "Please select an event"),
 });
 
-// ændret: tilføjet onEventChange prop
 const BookATable = ({ events, selectedTable, selectedEventFromBookNow, onReservationSuccess, onEventChange }) => {
   const [form, setForm] = useState({
     name: "",
@@ -45,6 +44,7 @@ const BookATable = ({ events, selectedTable, selectedEventFromBookNow, onReserva
       setErrors(feltFejl);
       return;
     }
+    // ai hjælp
 
     const selectedEvent = events.find((e) => e.id === Number(form.eventId));
     const date = selectedEvent?.doorsOpen || selectedEvent?.date;
@@ -84,22 +84,22 @@ const BookATable = ({ events, selectedTable, selectedEventFromBookNow, onReserva
       <div className="grid grid-cols-2 gap-4">
         <div>
           <input name="name" placeholder="Name" value={form.name} onChange={handleChange} className={inputClass} />
-          {errors.name && <p className="mt-1 text-red-400">{errors.name}</p>}
+          {errors.name && <p className="mt-1 text-red-400!">{errors.name}</p>}
         </div>
         <div>
           <input name="email" placeholder="Email" value={form.email} onChange={handleChange} className={inputClass} />
-          {errors.email && <p className="mt-1 text-red-400">{errors.email}</p>}
+          {errors.email && <p className="mt-1 text-red-400!">{errors.email}</p>}
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
         <div>
           <input name="table" placeholder="Table number" value={tableValue} readOnly className={inputClass} />
-          {errors.table && <p className="mt-1 text-red-400">{errors.table}</p>}
+          {errors.table && <p className="mt-1 text-red-400!">{errors.table}</p>}
         </div>
         <div>
           <input name="guests" type="number" placeholder="Number of guests" value={form.guests} onChange={handleChange} className={inputClass} />
-          {errors.guests && <p className="mt-1 text-red-400">{errors.guests}</p>}
+          {errors.guests && <p className="mt-1 text-red-400!">{errors.guests}</p>}
         </div>
       </div>
 
@@ -119,18 +119,18 @@ const BookATable = ({ events, selectedTable, selectedEventFromBookNow, onReserva
               </option>
             ))}
           </select>
-          {errors.eventId && <p className="mt-1 text-red-400">{errors.eventId}</p>}
+          {errors.eventId && <p className="mt-1 text-red-400!">{errors.eventId}</p>}
         </div>
         <div>
           <input name="phone" placeholder="Your Contact Number" value={form.phone} onChange={handleChange} className={inputClass} />
-          {errors.phone && <p className="mt-1 text-red-400">{errors.phone}</p>}
+          {errors.phone && <p className="mt-1 text-red-400!">{errors.phone}</p>}
         </div>
       </div>
 
       <textarea name="comment" placeholder="Your Comment" value={form.comment} onChange={handleChange} className={`${inputClass} resize-y min-h-[160px]`} />
 
-      {status === "success" && <p className="text-green-400">Reservation confirmed! See you at Night Club.</p>}
-      {status === "error" && <p className="text-red-400">Something went wrong. Please try again.</p>}
+      {status === "success" && <p className="text-green-400!">Reservation confirmed! See you at Night Club.</p>}
+      {status === "error" && <p className="text-red-400!">Something went wrong. Please try again.</p>}
 
       <div className="flex justify-end">
         <Button type="submit" variant="whiteTopBottom">
