@@ -3,7 +3,7 @@ import { cacheLife } from "next/cache";
 import UpcommingEventSlider from "./UpcommingEventsSlider";
 import Image from "next/image";
 
-async function getUpcommingEvents() {
+export async function getUpcommingEvents() {
   "use cache";
   cacheLife("hours");
 
