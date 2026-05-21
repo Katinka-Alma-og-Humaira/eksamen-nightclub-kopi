@@ -12,8 +12,8 @@ const Video = () => {
   return (
     <div className="flex flex-col items-center px-4 gap-4">
       <div className="relative w-full max-w-[900px] overflow-hidden">
-        <div className="absolute top-0 left-0 bg-[var(--color-pink)] w-30 h-30 z-2 rotate-45 -translate-x-15 -translate-y-15" />
-        <div className="absolute bottom-0 right-0 bg-[var(--color-pink)] w-30 h-30 z-2 rotate-45 translate-x-15 translate-y-15" />
+        <div className="absolute top-0 left-0 bg-[var(--color-pink)] w-16 h-16 md:w-30 md:h-30 z-2 rotate-45 -translate-x-8 -translate-y-8 md:-translate-x-15 md:-translate-y-15" />
+        <div className="absolute bottom-0 right-0 bg-[var(--color-pink)] w-16 h-16 md:w-30 md:h-30 z-2 rotate-45 translate-x-8 translate-y-8 md:translate-x-15 md:translate-y-15" />
         <Swiper modules={[Navigation]} navigation={{ prevEl, nextEl }} spaceBetween={50} slidesPerView={1} className="w-full">
           <SwiperSlide>
             <video className="w-full aspect-video object-cover" src="/assets/media/video-crowd.mp4" controls />

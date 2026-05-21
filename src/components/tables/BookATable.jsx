@@ -81,7 +81,7 @@ const BookATable = ({ events, selectedTable, selectedEventFromBookNow, onReserva
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-col-1 md:grid-cols-2 gap-4">
         <div>
           <input name="name" placeholder="Name" value={form.name} onChange={handleChange} className={inputClass} />
           {errors.name && <p className="mt-1 text-red-400!">{errors.name}</p>}
@@ -92,7 +92,7 @@ const BookATable = ({ events, selectedTable, selectedEventFromBookNow, onReserva
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-col-1 md:grid-cols-2 gap-4">
         <div>
           <input name="table" placeholder="Table number" value={tableValue} readOnly className={inputClass} />
           {errors.table && <p className="mt-1 text-red-400!">{errors.table}</p>}
@@ -103,7 +103,7 @@ const BookATable = ({ events, selectedTable, selectedEventFromBookNow, onReserva
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-col-1 md:grid-cols-2 gap-4">
         <div>
           <select name="eventId" value={form.eventId} onChange={handleChange} disabled={!!selectedEventFromBookNow} className={`${inputClass} text-[var(--color-neutrals-200)]`}>
             <option value="" disabled className="bg-black">
@@ -127,7 +127,7 @@ const BookATable = ({ events, selectedTable, selectedEventFromBookNow, onReserva
         </div>
       </div>
 
-      <textarea name="comment" placeholder="Your Comment" value={form.comment} onChange={handleChange} className={`${inputClass} resize-y min-h-[160px]`} />
+      <textarea name="comment" placeholder="Your Comment" value={form.comment} onChange={handleChange} className={`${inputClass} w-full resize-y min-h-[160px]`} />
 
       {status === "success" && <p className="text-green-400!">Reservation confirmed! See you at Night Club.</p>}
       {status === "error" && <p className="text-red-400!">Something went wrong. Please try again.</p>}
