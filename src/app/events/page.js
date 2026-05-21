@@ -11,7 +11,6 @@ export default function EventsPage() {
       <FeautredEvents />
       <Video />
       <ContactUs />
-      <LeaveAComment />
     </div>
   );
 }
