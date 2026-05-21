@@ -9,9 +9,9 @@ const FeautredEvents2 = ({ feauturedevents }) => {
     <div className="relative flex flex-col md:flex-row gap-8 items-center justify-center">
       <img src="/assets/bg/slider_bg_overlay.png" alt="baggrunsbillede med blå farver" className="absolute" />
       {feauturedevents.map((event) => (
-        <motion.div key={event.id} className="relative w-[400px]" initial="rest" whileHover="hover" animate="rest">
+        <motion.div key={event.id} className="relative w-[350px] md:w-[400px]" initial="rest" whileHover="hover" animate="rest">
           <div className="relative overflow-hidden">
-            <Image className="w-[400px]" src={`${process.env.NEXT_PUBLIC_API_URL}${event.asset.url}`} alt={event.asset.alt} width={300} height={50} />
+            <Image className="w-[350px] md:w-[400px]" src={`${process.env.NEXT_PUBLIC_API_URL}${event.asset.url}`} alt={event.asset.alt} width={300} height={50} />
             <motion.div
               className="absolute inset-0 bg-black/50"
               variants={{
