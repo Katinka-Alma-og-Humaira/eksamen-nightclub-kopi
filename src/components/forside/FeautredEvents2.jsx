@@ -21,7 +21,7 @@ const FeautredEvents2 = ({ feauturedevents }) => {
               transition={{ duration: 0.3 }}
             />
             <motion.div
-              className="absolute bottom-0 left-0 right-0 flex flex-col bg-black p-2"
+              className="absolute bottom-0 left-0 right-0 flex flex-col bg-black p-4"
               variants={{
                 rest: { y: "100%" },
                 hover: { y: 0 },
@@ -66,7 +66,7 @@ const FeautredEvents2 = ({ feauturedevents }) => {
             ></motion.div>
           </div>
 
-          <div className="flex justify-between p-1 bg-[var(--color-pink)]">
+          <div className="flex justify-between p-2 bg-[var(--color-pink)]">
             <h4>{event.location}</h4>
             <h4>
               {new Date(event.date)
