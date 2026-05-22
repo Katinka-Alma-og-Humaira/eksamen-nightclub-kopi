@@ -83,6 +83,29 @@ body {
   background: var(--color-pink) !important;
 }
 
+/* TRACK STYLING */
+.rhap_progress-bar {
+  background-color: var(--color-pink) !important;
+  height: 3px !important;
+}
+
+.rhap_progress-indicator {
+  background: white !important;
+}
+
+.rhap_volume-filled {
+  background-color: var(--color-pink) !important;
+}
+
+.rhap_volume-indicator {
+  background-color: white !important;
+}
+
+.rhap_time {
+  color: white !important;
+}
+
+/* POPOVER */
 #popup {
   translate: -100% 0;
   opacity: 0;
