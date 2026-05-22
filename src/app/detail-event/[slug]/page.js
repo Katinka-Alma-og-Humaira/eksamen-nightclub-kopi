@@ -1,5 +1,7 @@
 import { cacheLife } from "next/cache";
 import Button from "@/components/Button";
+import Comments from "@/components/single-event/Comments";
+import LeaveAComment from "@/components/single-event/LeaveAComment";
 
 async function getEvent(slug) {
   "use cache";
@@ -14,6 +16,7 @@ const Page = async ({ params }) => {
   const event = await getEvent(slug);
   console.log("slug:", slug);
   console.log("event:", event);
+
   return (
     <div className="min-[800px]:max-w-6xl min-[1000px]:mx-auto">
       <img className="w-full object-cover min-[800px]:h-125" src={`${process.env.NEXT_PUBLIC_API_URL}${event.asset.url}`} alt={event.asset.alt} />
@@ -55,6 +58,14 @@ const Page = async ({ params }) => {
           <h2 className="mt-(--space-s) mb-(--space-3xs)">Description </h2>
           <p>{event.description}</p>
         </div>
+      </div>
+
+      <div className="mt-(--space-xl) min-[800px]:mx-0 mx-(--space-s)">
+        <Comments eventId={event.id} />
+      </div>
+
+      <div className="mt-(--space-xl) min-[800px]:mx-0 mx-(--space-s)">
+        <LeaveAComment eventId={event.id} />
       </div>
     </div>
   );
