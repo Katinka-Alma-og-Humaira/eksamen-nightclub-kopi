@@ -6,8 +6,8 @@ import Image from "next/image";
 const TrackCard = ({ src, name, isActive, onClick }) => {
   return (
     <motion.div className="relative overflow-hidden" initial="rest" whileHover="hover" animate="rest">
-      <div>
-        <Image src={src} alt={name} width={300} height={300} />
+      <div className="relative overflow-hidden">
+        <Image src={src} alt={name} width={300} height={300} className="object-cover" />
         <motion.div
           className="absolute inset-0 bg-black/50"
           variants={{

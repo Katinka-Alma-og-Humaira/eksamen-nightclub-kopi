@@ -10,6 +10,7 @@ import { FaVolumeMute } from "react-icons/fa";
 import { FaShuffle } from "react-icons/fa6";
 import TrackCard from "@/components/forside/TrackCard";
 import { useState } from "react";
+import { useRef } from "react";
 
 const tracks = [
   { id: 1, name: "BLACK BOX FUNKY", src: "/assets/media/black-box-funky.mp3", img: "/assets/content-img/track1.jpg" },
@@ -21,25 +22,33 @@ const tracks = [
 
 const TrackPlayer = () => {
   const [currentTrack, setCurrentTrack] = useState(tracks[0]);
+  const playerRef = useRef(null);
+
+  const handleTrackClick = (track) => {
+    setCurrentTrack(track);
+    setTimeout(() => {
+      playerRef.current?.audio?.current?.play();
+    }, 100);
+  };
   return (
     <div className="flex flex-col items-center">
-      <div className="flex flex-col items-center">
+      <div className="flex flex-col items-center mb-6">
         <h1>NIGHT CLUB TRACK</h1>
         <img src="/assets/bottom_line2.png" alt="Billede af pink gradient linje" />
       </div>
 
-      <div>
+      <div className="w-full">
         <div className="flex flex-col md:flex-row gap-6">
-          <div className="self-start">
+          <div className="hidden md:block shrink-0">
             <img src={currentTrack.img} alt="billede...." width={400} />
           </div>
 
           <div className="flex flex-col justify-center w-full">
             <h2>{currentTrack.name}</h2>
             <AudioPlayer
+              ref={playerRef}
               key={currentTrack.id}
               src={currentTrack.src}
-              autoPlay
               onPlay={(e) => console.log("onPlay")}
               showSkipControls={true}
               showJumpControls={false}
@@ -65,9 +74,10 @@ const TrackPlayer = () => {
             />
           </div>
         </div>
+
         <section className="flex">
           {tracks.map((track) => (
-            <TrackCard key={track.id} src={track.img} name={track.name} isActive={currentTrack.id === track.id} onClick={() => setCurrentTrack(track)} />
+            <TrackCard key={track.id} src={track.img} name={track.name} isActive={currentTrack.id === track.id} onClick={() => handleTrackClick(track)} />
           ))}
         </section>
       </div>
