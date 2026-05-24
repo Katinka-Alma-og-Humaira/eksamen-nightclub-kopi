@@ -1,9 +1,6 @@
-// import Image from "next/image";
-// import { LiaSnapchatSquare } from "react-icons/lia";
-// import { LiaTwitterSquare } from "react-icons/lia";
-// import { LiaFacebookSquare } from "react-icons/lia";
 import { cacheLife } from "next/cache";
-// import TestimonialsSlideshow from "./TestimonialsSlideshow";
+import { Suspense } from "react";
+import Image from "next/image";
 import TestimonialsSlider2 from "./TestimonialsSlider2";
 
 async function getTestimonials() {
@@ -11,16 +8,30 @@ async function getTestimonials() {
   cacheLife("hours");
 
   const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/testimonials`);
+  if (!response.ok) throw new Error("Could not load testimonials");
   return response.json();
 }
 
+const TestimonialsContent = async () => {
+  try {
+    const testimonials = await getTestimonials();
+    return <TestimonialsSlider2 testimonials={testimonials} />;
+  } catch (error) {
+    return <p>An error occured while loading testimonials...</p>;
+  }
+};
+
 const Testimonials = async () => {
-  const testimonials = await getTestimonials();
-  console.log(testimonials);
   return (
-    <>
-      <TestimonialsSlider2 testimonials={testimonials} />
-    </>
+    <Suspense
+      fallback={
+        <div className="flex justify-center items-center py-20">
+          <Image src="/assets/loader/madbars.gif" alt="Henter..." width={80} height={80} unoptimized />
+        </div>
+      }
+    >
+      <TestimonialsContent />
+    </Suspense>
   );
 };
 
