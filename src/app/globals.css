@@ -172,3 +172,41 @@ body {
     background: rgba(0, 0, 1, 1);
   }
 }
+
+[data-split] {
+  display: flex;
+  white-space-collapse: break-spaces;
+  overflow: hidden;
+  position: relative;
+}
+
+.layer {
+  display: flex;
+  white-space-collapse: break-spaces;
+}
+
+.layer--bottom {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+[data-split] span {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.layer--top span {
+  transform: translateY(0%);
+}
+.layer--bottom span {
+  color: var(--color-pink);
+  transform: translateY(110%);
+}
+
+[data-split]:hover .layer--top span {
+  transform: translateY(-110%);
+}
+[data-split]:hover .layer--bottom span {
+  transform: translateY(0%);
+}
