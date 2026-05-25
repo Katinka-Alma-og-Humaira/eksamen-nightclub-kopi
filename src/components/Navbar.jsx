@@ -1,16 +1,14 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { textSplitTargets } from "@/components/splitText";
+import { textSplitTargets } from "@/components/SplitTextEffekt";
 import { useEffect } from "react";
-
-useEffect(() => {
-  textSplitTargets("[data-split]");
-}, []);
 
 const NavBar = () => {
   const pageNavn = usePathname();
-
+  useEffect(() => {
+    textSplitTargets("[data-split]");
+  }, []);
   return (
     <div className="hidden md:flex relative flex justify-center gap-70 p-8 h-25 w-full border-[var(--color-pink)] border-t-2 border-b-2">
       <div className="absolute top-0 left-0 w-0 h-0" style={{ borderTop: "30px solid var(--color-pink)", borderRight: "30px solid transparent" }} />
