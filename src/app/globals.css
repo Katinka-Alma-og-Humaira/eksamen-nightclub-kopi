@@ -8,6 +8,7 @@
   --color-neutrals-200: oklch(1 0 0);
   --color-neutrals-900: oklch(0 0 0);
   --color-pink: oklch(0.6535 0.2419 9.27);
+  --color-purple: oklch(0.5588 0.2348 329.1);
 }
 
 @theme {
@@ -209,4 +210,35 @@ body {
 }
 [data-split]:not([data-active]):hover .layer--bottom span {
   transform: translateY(0%);
+}
+
+@property --offset {
+  syntax: "<percentage>";
+  initial-value: 100%;
+  inherits: true;
+}
+
+.pink-gradient {
+  transition: --offset 1.3s;
+  background: linear-gradient(in oklch 150deg, var(--color-pink), var(--color-purple) var(--offset));
+}
+
+.pink-gradient:hover {
+  --offset: 0%;
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(to bottom, oklch(1 0 0 / 0.15), oklch(1 0 0 / 0));
+  pointer-events: none;
 }

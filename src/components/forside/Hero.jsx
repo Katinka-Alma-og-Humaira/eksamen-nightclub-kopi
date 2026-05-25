@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
+import CustomButton from "@/components/Button";
+import Link from "next/link";
 
 const Hero = () => {
   return (
@@ -30,13 +32,22 @@ const Hero = () => {
         </motion.div>
 
         <div className="flex gap-4 mt-8 md:hidden">
-          <button className="p-3 text-white border border-white/70 uppercase tracking-[3px] text-sm hover:bg-white/10 transition-colors">View Events</button>
-          <button className="py-3 text-white uppercase tracking-[3px] text-sm transition-colors">Book Table</button>
+          <Link href="/events">
+            <CustomButton variant="transparent">VIEW EVENTS</CustomButton>
+          </Link>
+
+          <Link href="/book-table">
+            <CustomButton variant="pinkGradiant">BOOK TABLE</CustomButton>
+          </Link>
         </div>
 
         <motion.div className="hidden md:flex gap-4 mt-8" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease: "easeOut", delay: 1.85 }}>
-          <button className="p-3 text-white border border-white/70 uppercase tracking-[3px] text-sm hover:bg-white/10 transition-colors">View Events</button>
-          <button className="py-3 text-white uppercase tracking-[3px] text-sm transition-colors">Book Table</button>
+          <Link href="/events">
+            <CustomButton variant="transparent">VIEW EVENTS</CustomButton>
+          </Link>
+          <Link href="/book-table">
+            <CustomButton variant="pinkGradiant">BOOK TABLE</CustomButton>
+          </Link>
         </motion.div>
       </div>
     </div>
