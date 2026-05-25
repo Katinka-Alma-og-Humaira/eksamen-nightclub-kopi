@@ -226,19 +226,3 @@ body {
 .pink-gradient:hover {
   --offset: 0%;
 }
-
-.btn-shine {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-shine::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 50%;
-  background: linear-gradient(to bottom, oklch(1 0 0 / 0.15), oklch(1 0 0 / 0));
-  pointer-events: none;
-}
