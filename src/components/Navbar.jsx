@@ -1,6 +1,12 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { textSplitTargets } from "@/components/splitText";
+import { useEffect } from "react";
+
+useEffect(() => {
+  textSplitTargets("[data-split]");
+}, []);
 
 const NavBar = () => {
   const pageNavn = usePathname();
@@ -16,28 +22,28 @@ const NavBar = () => {
 
       <nav className="flex items-center gap-10">
         <div className="flex flex-col items-center">
-          <Link href="/" className={pageNavn === "/" ? "text-[var(--color-pink)]" : "text-white"}>
+          <Link href="/" data-split className={pageNavn === "/" ? "text-[var(--color-pink)]" : "text-white"}>
             HOME
           </Link>
           {pageNavn === "/" && <img src="/assets/bottom_line.png" alt="" width={50} />}
         </div>
 
         <div className="flex flex-col items-center">
-          <Link href="/events" className={pageNavn === "/events" ? "text-[var(--color-pink)]" : "text-white"}>
+          <Link href="/events" data-split className={pageNavn === "/events" ? "text-[var(--color-pink)]" : "text-white"}>
             EVENTS
           </Link>
           {pageNavn === "/events" && <img src="/assets/bottom_line.png" alt="" width={50} />}
         </div>
 
         <div className="flex flex-col items-center">
-          <Link href="/book-table" className={pageNavn === "/book-table" ? "text-[var(--color-pink)]" : "text-white"}>
+          <Link href="/book-table" data-split className={pageNavn === "/book-table" ? "text-[var(--color-pink)]" : "text-white"}>
             BOOK TABLE
           </Link>
           {pageNavn === "/book-table" && <img src="/assets/bottom_line.png" alt="" width={50} />}
         </div>
 
         <div className="flex flex-col items-center">
-          <Link href="/contact" className={pageNavn === "/contact" ? "text-[var(--color-pink)]" : "text-white"}>
+          <Link href="/contact" data-split className={pageNavn === "/contact" ? "text-[var(--color-pink)]" : "text-white"}>
             CONTACT US
           </Link>
           {pageNavn === "/contact" && <img src="/assets/bottom_line.png" alt="" width={50} />}
