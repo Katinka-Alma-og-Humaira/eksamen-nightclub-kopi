@@ -8,7 +8,7 @@ const NavBar = () => {
   const pageNavn = usePathname();
   useEffect(() => {
     textSplitTargets("[data-split]");
-  }, []);
+  }, [pageNavn]);
   return (
     <div className="hidden md:flex relative justify-center gap-10 lg:gap-70 p-4 lg:p-8 h-auto lg:h-25 w-full border-[var(--color-pink)] border-t-2 border-b-2">
       <div className="absolute top-0 left-0 w-0 h-0" style={{ borderTop: "30px solid var(--color-pink)", borderRight: "30px solid transparent" }} />
