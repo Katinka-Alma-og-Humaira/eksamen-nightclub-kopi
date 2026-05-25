@@ -157,7 +157,7 @@ body {
 }
 
 #popup::backdrop {
-  background: rgba(0, 0, 0, 0);
+  background: oklch(0 0 0 / 0%);
   transition:
     background 0.3s ease,
     display 0.3s allow-discrete,
@@ -165,12 +165,12 @@ body {
 }
 
 #popup:popover-open::backdrop {
-  background: rgba(0, 0, 0, 0.6);
+  background: oklch(0 0 0 / 60%);
 }
 
 @starting-style {
   #popup:popover-open::backdrop {
-    background: rgba(0, 0, 1, 1);
+    background: oklch(0.0304 0.021 264.05);
   }
 }
 
