@@ -204,9 +204,9 @@ body {
   transform: translateY(110%);
 }
 
-[data-split]:hover .layer--top span {
+[data-split]:not([data-active]):hover .layer--top span {
   transform: translateY(-110%);
 }
-[data-split]:hover .layer--bottom span {
+[data-split]:not([data-active]):hover .layer--bottom span {
   transform: translateY(0%);
 }

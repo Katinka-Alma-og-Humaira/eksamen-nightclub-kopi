@@ -20,28 +20,28 @@ const NavBar = () => {
 
       <nav className="flex items-center gap-4 lg:gap-10">
         <div className="flex flex-col items-center">
-          <Link href="/" data-split className={`whitespace-nowrap ${pageNavn === "/" ? "text-[var(--color-pink)]" : "text-white"}`}>
+          <Link href="/" data-split {...(pageNavn === "/" ? { "data-active": true } : {})} className={`whitespace-nowrap ${pageNavn === "/" ? "text-[var(--color-pink)]" : "text-white"}`}>
             HOME
           </Link>
           {pageNavn === "/" && <img src="/assets/bottom_line.png" alt="" width={50} />}
         </div>
 
         <div className="flex flex-col items-center">
-          <Link href="/events" data-split className={`whitespace-nowrap ${pageNavn === "/events" ? "text-[var(--color-pink)]" : "text-white"}`}>
+          <Link href="/events" data-split {...(pageNavn === "/events" ? { "data-active": true } : {})} className={`whitespace-nowrap ${pageNavn === "/events" ? "text-[var(--color-pink)]" : "text-white"}`}>
             EVENTS
           </Link>
           {pageNavn === "/events" && <img src="/assets/bottom_line.png" alt="" width={50} />}
         </div>
 
         <div className="flex flex-col items-center">
-          <Link href="/book-table" data-split className={`whitespace-nowrap ${pageNavn === "/book-table" ? "text-[var(--color-pink)]" : "text-white"}`}>
+          <Link href="/book-table" data-split {...(pageNavn === "/book-table" ? { "data-active": true } : {})} className={`whitespace-nowrap ${pageNavn === "/book-table" ? "text-[var(--color-pink)]" : "text-white"}`}>
             BOOK TABLE
           </Link>
           {pageNavn === "/book-table" && <img src="/assets/bottom_line.png" alt="" width={50} />}
         </div>
 
         <div className="flex flex-col items-center">
-          <Link href="/contact" data-split className={`whitespace-nowrap ${pageNavn === "/contact" ? "text-[var(--color-pink)]" : "text-white"}`}>
+          <Link href="/contact" data-split {...(pageNavn === "/contact" ? { "data-active": true } : {})} className={`whitespace-nowrap ${pageNavn === "/contact" ? "text-[var(--color-pink)]" : "text-white"}`}>
             CONTACT US
           </Link>
           {pageNavn === "/contact" && <img src="/assets/bottom_line.png" alt="" width={50} />}
