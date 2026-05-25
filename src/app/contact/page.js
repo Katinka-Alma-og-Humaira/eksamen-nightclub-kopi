@@ -5,7 +5,7 @@ import UpcommingEvent from "@/components/events/UpcomingEvent";
 import RecentBlogs from "@/components/forside/RecentBlogs";
 import Track from "@/components/forside/Track";
 
-export default function ContactPage() {
+export default function ContactPage({ searchParams }) {
   return (
     <div>
       <Track />
@@ -14,7 +14,7 @@ export default function ContactPage() {
       <section>
         <Testimonials />
       </section>
-      <UpcommingEvent />
+      <UpcommingEvent searchParams={searchParams} />
       <Footer />
     </div>
   );

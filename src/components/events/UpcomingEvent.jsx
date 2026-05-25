@@ -3,25 +3,28 @@ import { cacheLife } from "next/cache";
 import UpcommingEventSlider from "./UpcommingEventsSlider";
 import Image from "next/image";
 
-export async function getUpcommingEvents() {
+export async function getUpcommingEvents(page = 1) {
   "use cache";
   cacheLife("hours");
 
-  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/events`);
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/events?_page=${page}&_limit=3`);
   if (!response.ok) throw new Error("Could not loade events...");
   return response.json();
 }
 
-const UpcommingEventContent = async () => {
+const UpcommingEventContent = async ({ searchParams }) => {
+  const resolvedParams = await searchParams;
+  const page = Number(resolvedParams?.page) || 1;
   try {
-    const events = await getUpcommingEvents();
-    return <UpcommingEventSlider events={events} />;
+    const [events, allEvents] = await Promise.all([getUpcommingEvents(page), fetch(`${process.env.NEXT_PUBLIC_API_URL}/events`).then((r) => r.json())]);
+    const totalPages = Math.ceil(allEvents.length / 3);
+    return <UpcommingEventSlider events={events} page={page} totalPages={totalPages} />;
   } catch (error) {
     return <p>An error occured while loading upcomming events...</p>;
   }
 };
 
-const UpcommingEvents = () => {
+const UpcommingEvents = ({ searchParams }) => {
   return (
     <Suspense
       fallback={
@@ -30,7 +33,7 @@ const UpcommingEvents = () => {
         </div>
       }
     >
-      <UpcommingEventContent />
+      <UpcommingEventContent searchParams={searchParams} />
     </Suspense>
   );
 };
