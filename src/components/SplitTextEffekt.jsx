@@ -10,10 +10,12 @@ export function splitText(string) {
 export function textSplitTargets(selectors) {
   const targets = document.querySelectorAll(selectors);
   targets?.forEach((target) => {
-    target.ariaLabel = target.textContent;
+    const originalTekst = target.dataset.original || target.textContent.trim();
+    target.dataset.original = originalTekst;
+
     target.innerHTML = `
-      <span class="layer layer--top">${splitText(target.textContent)}</span>
-      <span class="layer layer--bottom">${splitText(target.textContent)}</span>
+      <span class="layer layer--top">${splitText(originalTekst)}</span>
+      <span class="layer layer--bottom">${splitText(originalTekst)}</span>
     `;
   });
 }
