@@ -6,7 +6,7 @@ import Link from "next/link";
 
 const Hero = () => {
   return (
-    <div className="relative h-screen w-full overflow-hidden">
+    <div className="relative h-screen w-full overflow-hidden  max-w-full lg:max-w-[1500px] max-h-[1000px] lg:mx-auto">
       <img src="/assets/bg/header_bg_2.jpg" alt="" className="absolute inset-0 w-full h-full object-cover object-center" />
       <div className="absolute inset-0 bg-black/40" />
 
