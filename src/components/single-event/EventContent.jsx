@@ -66,7 +66,7 @@ export async function EventContent({ params }) {
               </ul>
             </div>
             <div className="flex justify-center my-(--space-l)">
-              <Link href="/book-table">
+              <Link href={`/book-table?eventId=${event.id}`}>
                 <Button variant="pinkGradiant">BOOK TABLE</Button>
               </Link>
             </div>

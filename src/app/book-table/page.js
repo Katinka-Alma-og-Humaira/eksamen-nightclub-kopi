@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import BookATableClient from "@/components/tables/BookATableClient";
+import NavBar from "@/components/Navbar";
+import BurgerMenu from "@/components/Burger";
 
 const BookATableContent = async ({ searchParams }) => {
   const resolvedParams = await searchParams;
@@ -16,9 +18,13 @@ const BookATableContent = async ({ searchParams }) => {
 
 const BookATablePage = ({ searchParams }) => {
   return (
-    <Suspense fallback={<div>Loading Tables...</div>}>
-      <BookATableContent searchParams={searchParams} />
-    </Suspense>
+    <div>
+      <NavBar />
+      <BurgerMenu />
+      <Suspense fallback={<div>Loading Tables...</div>}>
+        <BookATableContent searchParams={searchParams} />
+      </Suspense>
+    </div>
   );
 };
 

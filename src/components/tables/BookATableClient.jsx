@@ -17,7 +17,6 @@ const BookATableClient = ({ events, reservations, selectedEventFromBookNow }) =>
 
   return (
     <section className="max-w-4xl mx-auto px-4 py-16 text-[var(--color-neutrals-200)]">
-      <h1 className="mb-8">Book a Table</h1>
       <div className="flex flex-col gap-12">
         <div className="">
           <Tables
@@ -28,6 +27,7 @@ const BookATableClient = ({ events, reservations, selectedEventFromBookNow }) =>
           />
         </div>
         <div className="">
+          <h1 className="mb-8">Book a Table</h1>
           <BookATable
             events={events}
             selectedTable={selectedTable}
