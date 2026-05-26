@@ -31,6 +31,7 @@ const NavBar = () => {
             data-original={label}
             {...(pageNavn === href ? { "data-active": true } : {})}
             className={`nav-link whitespace-nowrap ${pageNavn === href ? "text-[var(--color-pink)]" : "text-white"}`}
+            //AI
             dangerouslySetInnerHTML={{
               __html: `
                 <span class="layer layer--top">${splitText(label)}</span>
