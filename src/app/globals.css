@@ -256,7 +256,10 @@ body {
 
 .nav-link[data-active] {
   anchor-name: --nav-link;
-  overflow: visible !important;
+}
+
+.nav-link[data-active] > .layer--bottom {
+  display: none;
 }
 
 .nav-link:hover {

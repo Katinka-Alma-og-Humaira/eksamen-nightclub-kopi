@@ -81,13 +81,13 @@ export default function NightclubGallery({ gallery }) {
       <Dialog.Root open={selectedIndex !== null} onOpenChange={(open) => !open && setSelectedIndex(null)}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 bg-black/80 z-40" />
-          <Dialog.Content className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] max-w-[90vw] bg-black outline-none overflow-visible">
+          <Dialog.Content className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] md:w-[700px] bg-black outline-none overflow-visible">
             {selectedIndex !== null && (
               <>
-                <button onClick={prev} className="absolute -left-55 top-1/2 -translate-y-1/2 text-white p-3 border border-white/40 bg-transparent">
+                <button onClick={prev} className="absolute -left-8 md:-left-55 top-1/2 -translate-y-1/2 text-white p-3 border border-white/40 bg-transparent">
                   ◀
                 </button>
-                <button onClick={next} className="absolute -right-55 top-1/2 -translate-y-1/2 text-white p-3 border border-white/40 bg-transparent">
+                <button onClick={next} className="absolute -right-8 md:-right-55 top-1/2 -translate-y-1/2 text-white p-3 border border-white/40 bg-transparent">
                   ▶
                 </button>
 

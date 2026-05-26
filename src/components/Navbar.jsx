@@ -1,15 +1,17 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { textSplitTargets } from "@/components/SplitTextEffekt";
-import { useEffect } from "react";
+import { splitText } from "@/components/SplitTextEffekt";
 
 const NavBar = () => {
   const pageNavn = usePathname();
 
-  useEffect(() => {
-    textSplitTargets("[data-split]");
-  }, [pageNavn]);
+  const links = [
+    { href: "/", label: "HOME" },
+    { href: "/events", label: "EVENTS" },
+    { href: "/book-table", label: "BOOK TABLE" },
+    { href: "/contact", label: "CONTACT US" },
+  ];
 
   return (
     <div className="hidden md:flex relative justify-center gap-10 lg:gap-70 p-4 lg:p-8 h-auto lg:h-25 w-full border-[var(--color-pink)] border-t-2 border-b-2">
@@ -21,18 +23,22 @@ const NavBar = () => {
       </Link>
 
       <nav className="nav-menu flex items-center gap-4 lg:gap-10">
-        <Link href="/" data-split {...(pageNavn === "/" ? { "data-active": true } : {})} className={`nav-link whitespace-nowrap ${pageNavn === "/" ? "text-[var(--color-pink)]" : "text-white"}`}>
-          HOME
-        </Link>
-        <Link href="/events" data-split {...(pageNavn === "/events" ? { "data-active": true } : {})} className={`nav-link whitespace-nowrap ${pageNavn === "/events" ? "text-[var(--color-pink)]" : "text-white"}`}>
-          EVENTS
-        </Link>
-        <Link href="/book-table" data-split {...(pageNavn === "/book-table" ? { "data-active": true } : {})} className={`nav-link whitespace-nowrap ${pageNavn === "/book-table" ? "text-[var(--color-pink)]" : "text-white"}`}>
-          BOOK TABLE
-        </Link>
-        <Link href="/contact" data-split {...(pageNavn === "/contact" ? { "data-active": true } : {})} className={`nav-link whitespace-nowrap ${pageNavn === "/contact" ? "text-[var(--color-pink)]" : "text-white"}`}>
-          CONTACT US
-        </Link>
+        {links.map(({ href, label }) => (
+          <Link
+            key={href}
+            href={href}
+            data-split
+            data-original={label}
+            {...(pageNavn === href ? { "data-active": true } : {})}
+            className={`nav-link whitespace-nowrap ${pageNavn === href ? "text-[var(--color-pink)]" : "text-white"}`}
+            dangerouslySetInnerHTML={{
+              __html: `
+                <span class="layer layer--top">${splitText(label)}</span>
+                <span class="layer layer--bottom">${splitText(label)}</span>
+              `,
+            }}
+          />
+        ))}
       </nav>
     </div>
   );
