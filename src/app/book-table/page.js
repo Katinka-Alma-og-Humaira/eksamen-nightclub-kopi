@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import BookATableClient from "@/components/tables/BookATableClient";
 import NavBar from "@/components/Navbar";
 import BurgerMenu from "@/components/Burger";
+import Banner from "@/components/Banner";
 import Image from "next/image";
 
 const BookATableContent = async ({ searchParams }) => {
@@ -22,6 +23,7 @@ const BookATablePage = ({ searchParams }) => {
     <div>
       <NavBar />
       <BurgerMenu />
+      <Banner title="BOOK TABLE" />
       <Suspense
         fallback={
           <div className="flex justify-center items-center py-20">
