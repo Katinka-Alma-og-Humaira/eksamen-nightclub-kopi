@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import BookATableClient from "@/components/tables/BookATableClient";
 import NavBar from "@/components/Navbar";
 import BurgerMenu from "@/components/Burger";
+import Image from "next/image";
 
 const BookATableContent = async ({ searchParams }) => {
   const resolvedParams = await searchParams;
@@ -21,7 +22,13 @@ const BookATablePage = ({ searchParams }) => {
     <div>
       <NavBar />
       <BurgerMenu />
-      <Suspense fallback={<div>Loading Tables...</div>}>
+      <Suspense
+        fallback={
+          <div className="flex justify-center items-center py-20">
+            <Image src="/assets/loader/madbars.gif" alt="Henter..." width={80} height={80} unoptimized />
+          </div>
+        }
+      >
         <BookATableContent searchParams={searchParams} />
       </Suspense>
     </div>
