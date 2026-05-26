@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Button from "@/components/Button";
 import { z } from "zod";
+import { revalidateComments } from "@/app/actions/CommentsActions";
 
 const commentSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -44,6 +45,7 @@ const LeaveAComment = ({ eventId }) => {
       if (res.ok) {
         setStatus("success");
         setForm({ name: "", email: "", content: "" });
+        await revalidateComments();
       } else {
         setStatus("error");
       }
