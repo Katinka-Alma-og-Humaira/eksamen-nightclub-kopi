@@ -4,7 +4,9 @@ async function getComments(eventId) {
   "use cache";
   cacheLife("hours");
 
-  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/comments`);
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/comments`, {
+    next: { tags: ["comments"] },
+  });
   const allComments = await response.json();
   return allComments.filter((comment) => comment.eventId === eventId);
 }
