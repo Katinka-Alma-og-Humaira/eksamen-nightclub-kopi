@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import Button from "@/components/Button";
+import Link from "next/link";
 
 const FeautredEvents2 = ({ feauturedevents }) => {
   return (
@@ -40,9 +41,11 @@ const FeautredEvents2 = ({ feauturedevents }) => {
               }}
               transition={{ duration: 0.3, ease: "easeOut" }}
             >
-              <Button variant="pinkGradiant" href={`/detail-event/${event.slug}`}>
-                BOOK NOW
-              </Button>
+              <Link href={`/book-table?eventId=${event.id}`}>
+                <Button variant="pinkGradiant" href={`/detail-event/${event.slug}`}>
+                  BOOK NOW
+                </Button>
+              </Link>
             </motion.div>
 
             <motion.div
