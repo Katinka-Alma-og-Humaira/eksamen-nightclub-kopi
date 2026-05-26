@@ -39,9 +39,11 @@ const UpcommingEventSlider = ({ events, page, totalPages }) => {
             </h3>
             <p>{event.description}</p>
             <div className="flex justify-center items-center min-[570px]:justify-end mt-8 ">
-              <Button variant="whiteTopBottom" href={`/detail-event/${event.slug}`}>
-                READ MORE
-              </Button>
+              <Link href={`/detail-event/${event.slug}`}>
+                <Button variant="whiteTopBottom" href={`/detail-event/${event.slug}`}>
+                  READ MORE
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
