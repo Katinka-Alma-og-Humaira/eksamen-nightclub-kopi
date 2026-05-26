@@ -35,8 +35,6 @@ const Newsletter = () => {
         setEmail("");
       } else if (res.status === 409) {
         setStatus({ type: "duplicate", message: "This email is already subscribed." });
-      } else {
-        setStatus({ type: "error", message: "Something went wrong. Try again later." });
       }
     } catch {
       setStatus({ type: "error", message: "Something went wrong. Try again later." });
@@ -46,11 +44,20 @@ const Newsletter = () => {
   };
 
   const statusColors = {
-    success: "text-green-400!",
-    duplicate: "text-yellow-400!",
-    invalid: "text-red-400!",
-    error: "text-red-400!",
+    success: "var(--color-green)",
+    duplicate: "var(--color-yellow)",
+    error: "var(--color-red)",
+    invalid: "var(--color-red)",
   };
+
+  // og i JSX:
+  {
+    status && (
+      <p className="text-sm mt-2" style={{ color: statusColors[status.type] }}>
+        {status.message}
+      </p>
+    );
+  }
 
   return (
     <section className="flex flex-col justify-center items-center gap-3 py-10 m-5">
