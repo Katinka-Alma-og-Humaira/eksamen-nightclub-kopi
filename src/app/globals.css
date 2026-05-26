@@ -9,6 +9,9 @@
   --color-neutrals-900: oklch(0 0 0);
   --color-pink: oklch(0.6535 0.2419 9.27);
   --color-purple: oklch(0.5588 0.2348 329.1);
+  --color-green: oklch(0.5794 0.185 158);
+  --color-red: oklch(0.4941 0.2097 19.06);
+  --color-yellow: oklch(0.7628 0.1693 64.59);
 }
 
 @theme {
