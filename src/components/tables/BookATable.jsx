@@ -105,7 +105,7 @@ const BookATable = ({ events, selectedTable, selectedEventFromBookNow, onReserva
 
       <div className="grid grid-col-1 md:grid-cols-2 gap-4">
         <div>
-          <select name="eventId" value={form.eventId} onChange={handleChange} disabled={!!selectedEventFromBookNow} className={`${inputClass} text-[var(--color-neutrals-200)]`}>
+          <select name="eventId" value={form.eventId} onChange={handleChange} className={`${inputClass} text-[var(--color-neutrals-200)]`}>
             <option value="" disabled className="bg-black">
               Choose Night
             </option>
