@@ -256,6 +256,7 @@ body {
 
 .nav-link[data-active] {
   anchor-name: --nav-link;
+  overflow: hidden;
 }
 
 .nav-link[data-active] > .layer--bottom {
