@@ -10,8 +10,8 @@ export function splitText(string) {
 export function textSplitTargets(selectors) {
   const targets = document.querySelectorAll(selectors);
   targets?.forEach((target) => {
-    const originalTekst = target.dataset.original || target.textContent.trim();
-    target.dataset.original = originalTekst;
+    const originalTekst = target.dataset.original;
+    if (!originalTekst) return;
 
     const isActive = target.hasAttribute("data-active");
 
