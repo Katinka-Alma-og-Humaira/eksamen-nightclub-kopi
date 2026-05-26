@@ -234,3 +234,30 @@ body {
   translate: -50% 0;
   width: 50px;
 }
+
+.nav-menu {
+  position: relative;
+}
+
+.nav-menu::before {
+  content: "";
+  position: absolute;
+  inset: auto anchor(--nav-link right) anchor(--nav-link bottom) anchor(--nav-link left);
+  height: 8px;
+  translate: 0 13px;
+  background: url("/assets/bottom_line.png") center/contain no-repeat;
+  width: anchor-size(--nav-link width);
+  transition: 0.2s 0.1s;
+}
+
+.nav-link[data-active] {
+  anchor-name: --nav-link;
+}
+
+.nav-link:hover {
+  anchor-name: --nav-link;
+}
+
+.nav-menu:has(.nav-link:hover) .nav-link[data-active]:not(:hover) {
+  anchor-name: none;
+}
