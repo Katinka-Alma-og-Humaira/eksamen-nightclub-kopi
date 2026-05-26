@@ -18,7 +18,7 @@ const GalleryContent = async () => {
     const gallery = await fetchGallery();
     return <NightclubGallery gallery={gallery} />;
   } catch (error) {
-    return <p className="text-white text-center">Kunne ikke hente galleri - prøv igen senere.</p>;
+    return <p className="text-[var(--color-neutrals-200)] text-center">Kunne ikke hente galleri - prøv igen senere.</p>;
   }
 };
 

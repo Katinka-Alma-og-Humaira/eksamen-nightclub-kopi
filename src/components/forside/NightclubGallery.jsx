@@ -11,7 +11,7 @@ export default function NightclubGallery({ gallery }) {
   const next = () => setSelectedIndex((i) => (i === items.length - 1 ? 0 : i + 1));
 
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex flex-col items-center lg:max-w-[1500px] max-h-[1000px] lg:mx-auto">
       <h1 className="text-3xl tracking-[10px] mt-15">NIGHT CLUB</h1>
       <h1 className="text-3xl tracking-[10px] mb-4">GALLERY</h1>
       <img className="mb-15" src="/assets/bottom_line.png" alt="" width={300} height={300} />
