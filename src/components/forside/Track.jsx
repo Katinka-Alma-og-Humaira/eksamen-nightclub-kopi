@@ -15,6 +15,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import "swiper/css";
 
+// ai har hjulpet en del med at få implementeret Audioplayer
 const tracks = [
   { id: 1, name: "BLACK BOX FUNKY", src: "/assets/media/black-box-funky.mp3", img: "/assets/content-img/track1.jpg" },
   { id: 2, name: "FASHION RED TAPE", src: "/assets/media/fashion-red-tape.mp3", img: "/assets/content-img/track2.jpg" },
@@ -38,7 +39,7 @@ const TrackPlayer = () => {
     }, 100);
   };
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex flex-col items-center lg:max-w-[1100px] max-h-[1000px] lg:mx-auto my-(--space-l)">
       <div className="flex flex-col items-center mb-6">
         <h1>NIGHT CLUB TRACK</h1>
         <img src="/assets/bottom_line2.png" alt="Billede af pink gradient linje" />
@@ -47,11 +48,11 @@ const TrackPlayer = () => {
       <div className="w-full">
         <div className="flex flex-col md:flex-row gap-6">
           <div className="hidden md:block shrink-0">
-            <img src={currentTrack.img} alt="billede...." width={400} />
+            <img src={currentTrack.img} alt="billede...." width={300} />
           </div>
 
           <div className="flex flex-col justify-center w-full">
-            <h2>{currentTrack.name}</h2>
+            <h2 className="mb-(--space-s)">{currentTrack.name}</h2>
             <AudioPlayer
               ref={playerRef}
               key={currentTrack.id}
@@ -62,7 +63,17 @@ const TrackPlayer = () => {
               showFilledVolume={true}
               layout="stacked"
               customProgressBarSection={["PROGRESS_BAR"]}
-              customControlsSection={["CURRENT_TIME", "DURATION", "MAIN_CONTROLS", "LOOP", "VOLUME_CONTROLS"]}
+              customControlsSection={[
+                "CURRENT_TIME",
+                <span key="separator" style={{ color: "white" }}>
+                  {" "}
+                  /{" "}
+                </span>,
+                "DURATION",
+                "MAIN_CONTROLS",
+                "LOOP",
+                "VOLUME_CONTROLS",
+              ]}
               style={{
                 background: "transparent",
                 boxShadow: "none",

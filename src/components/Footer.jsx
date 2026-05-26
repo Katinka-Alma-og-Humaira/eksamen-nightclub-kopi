@@ -5,7 +5,7 @@ import { FaXTwitter } from "react-icons/fa6";
 
 const Footer = async () => {
   return (
-    <footer className="relative flex flex-col justify-center items-center gap-3 bg-[url('/assets/bg/footerbg.jpg')] bg-no-repeat mt-20 pt-20 pb-5">
+    <footer className="relative lg:max-w-[1500px] max-h-[1000px] lg:mx-auto flex flex-col justify-center items-center gap-3 bg-[url('/assets/bg/footerbg.jpg')] bg-no-repeat mt-20 pt-20 pb-5">
       <div className="absolute inset-0 bg-black/85" />
 
       <div className="relative z-10 flex flex-col justify-center items-center gap-3 w-full px-6 lg:px-10 max-w-7xl mx-auto">

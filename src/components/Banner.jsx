@@ -1,6 +1,6 @@
 const Banner = async ({ title }) => {
   return (
-    <div className="relative flex flex-col justify-center items-center bg-[url('/assets/bg/footerbg.jpg')] bg-center min-h-[250px] w-full max-w-full lg:max-w-[1500px] lg:mx-auto">
+    <div className="relative flex flex-col justify-center items-center bg-[url('/assets/bg/footerbg.jpg')] bg-center min-h-[200px] w-full max-w-full lg:max-w-[1500px] lg:mx-auto">
       <div className="absolute inset-0 bg-black/85" />
       <div className="z-2">
         <h1 className="flex justify-center">{title}</h1>

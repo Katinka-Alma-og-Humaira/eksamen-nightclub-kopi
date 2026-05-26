@@ -13,13 +13,13 @@ const UpcommingEventSlider = ({ events, page, totalPages }) => {
   return (
     <div>
       {events.map((event, index) => (
-        <div key={event.slug} className={`my-20 grid grid-cols-1 min-[570px]:grid-cols-2 gap-8 items-start ${index % 2 !== 0 ? "min-[570px]:[&>*:first-child]:order-2" : ""}`}>
+        <div key={event.slug} className={`my-(--space-l) lg:max-w-[1500px] max-h-[1000px] lg:mx-auto grid grid-cols-1 min-[570px]:grid-cols-2 gap-8 items-start ${index % 2 !== 0 ? "min-[570px]:[&>*:first-child]:order-2" : ""}`}>
           <div>
             <Link href={`/detail-event/${event.slug}`}>
               <Image className="my-8 min-[570px]:my-0 w-full h-full object-cover" src={`${process.env.NEXT_PUBLIC_API_URL}${event.asset.url}`} alt={event.asset.alt} width={event.asset.width} height={event.asset.height} />
             </Link>
           </div>
-          <div>
+          <div className="mt-(--space-m)">
             <h2 className="mb-2">{event.title}</h2>
             <h3 className="mb-3 flex items-center gap-3">
               <span className="text-(--color-pink)">

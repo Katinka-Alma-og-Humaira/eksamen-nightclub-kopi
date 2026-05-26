@@ -4,10 +4,10 @@ import NavBar from "@/components/Navbar";
 import BurgerMenu from "@/components/Burger";
 const Page = ({ params }) => {
   return (
-    <div className="min-[800px]:max-w-6xl min-[1000px]:mx-auto">
-      <NavBar />
-      <BurgerMenu />
+    <div>
       <Suspense fallback={<div>Loading event...</div>}>
+        <NavBar />
+        <BurgerMenu />
         <EventContent params={params} />
       </Suspense>
     </div>

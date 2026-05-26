@@ -8,6 +8,7 @@ import { div } from "framer-motion/client";
 
 const FeautredEvents2 = ({ feauturedevents }) => {
   return (
+    // AI hjalp mig med at bytte rundt på cardsene rækkefølge
     <div>
       <div className="relative min-h-[600px] w-full max-w-full lg:max-w-[1500px] lg:mx-auto">
         <img src="/assets/bg/slider_bg_overlay.png" alt="baggrunsbillede med blå farver" className="absolute inset-0 w-full h-full object-cover" />
