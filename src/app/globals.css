@@ -226,3 +226,11 @@ body {
 .pink-gradient:hover {
   --offset: 0%;
 }
+
+.nav-underline {
+  position: absolute;
+  left: anchor(center);
+  top: anchor(bottom);
+  translate: -50% 0;
+  width: 50px;
+}
