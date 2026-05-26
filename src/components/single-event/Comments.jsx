@@ -15,7 +15,7 @@ const Comments = async ({ eventId }) => {
   const comments = await getComments(eventId);
 
   return (
-    <div>
+    <div className="min-[800px]:max-w-6xl min-[1000px]:mx-auto mt-(--space-l)">
       <h1 className="mb-(--space-s)">{comments.length} Comments</h1>
 
       {comments.length === 0 ? (

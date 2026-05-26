@@ -100,6 +100,7 @@ body {
   background-color: var(--color-neutrals-200) !important;
   height: 3px !important;
   width: 100% !important;
+  margin-bottom: var(--space-s);
 }
 
 .rhap_progress-filled {

@@ -62,7 +62,7 @@ const LeaveAComment = ({ eventId }) => {
   const inputClass = "w-full px-4 py-3 border-2 border-[var(--color-neutrals-200)] bg-transparent placeholder-[var(--color-neutrals-200)] focus:outline-none focus:ring-2 focus:ring-[var(--color-neutrals-200)]";
 
   return (
-    <section className="py-16 text-[var(--color-neutrals-200)]">
+    <section className="py-16 text-[var(--color-neutrals-200)] min-[800px]:max-w-6xl min-[1000px]:mx-auto mb-(--space-l)">
       <h1 className="mb-8">Leave a Comment</h1>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

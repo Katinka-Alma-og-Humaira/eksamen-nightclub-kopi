@@ -25,7 +25,7 @@ export async function EventContent({ params }) {
     <>
       <div>
         <Banner title={event?.title} />
-        <div className="mb-(--space-l)">
+        <div className="mb-(--space-l) min-[800px]:max-w-6xl min-[1000px]:mx-auto my-(--space-l)">
           {event?.asset?.url && <img className="w-full object-cover min-[800px]:h-125" src={`${process.env.NEXT_PUBLIC_API_URL}${event.asset.url}`} alt={event.asset.alt || "Event image"} />}
           <h1 className="mt-(--space-s)">
             {event?.title} —{" "}
