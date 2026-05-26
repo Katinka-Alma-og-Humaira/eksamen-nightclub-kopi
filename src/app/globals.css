@@ -237,6 +237,7 @@ body {
 
 .nav-menu {
   position: relative;
+  overflow: visible !important;
 }
 
 .nav-menu::before {
@@ -252,6 +253,7 @@ body {
 
 .nav-link[data-active] {
   anchor-name: --nav-link;
+  overflow: visible !important;
 }
 
 .nav-link:hover {
