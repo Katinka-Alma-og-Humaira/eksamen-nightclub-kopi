@@ -11,6 +11,9 @@ import { FaShuffle } from "react-icons/fa6";
 import TrackCard from "@/components/forside/TrackCard";
 import { useState } from "react";
 import { useRef } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation } from "swiper/modules";
+import "swiper/css";
 
 const tracks = [
   { id: 1, name: "BLACK BOX FUNKY", src: "/assets/media/black-box-funky.mp3", img: "/assets/content-img/track1.jpg" },
@@ -18,10 +21,14 @@ const tracks = [
   { id: 3, name: "EUPHORIA", src: "/assets/media/euphoria.mp3", img: "/assets/content-img/track2.jpg" },
   { id: 4, name: "BLACK BOX FUNKY", src: "/assets/media/black-box-funky.mp3", img: "/assets/content-img/track4.jpg" },
   { id: 5, name: "FASHION RED TAPE", src: "/assets/media/fashion-red-tape.mp3", img: "/assets/content-img/track5.jpg" },
+  { id: 6, name: "EUPHORIA", src: "/assets/media/euphoria.mp3", img: "/assets/content-img/track2.jpg" },
+  { id: 7, name: "FASHION RED TAPE", src: "/assets/media/fashion-red-tape.mp3", img: "/assets/content-img/track5.jpg" },
 ];
 
 const TrackPlayer = () => {
   const [currentTrack, setCurrentTrack] = useState(tracks[0]);
+  const [prevEl, setPrevEl] = useState(null);
+  const [nextEl, setNextEl] = useState(null);
   const playerRef = useRef(null);
 
   const handleTrackClick = (track) => {
@@ -75,10 +82,34 @@ const TrackPlayer = () => {
           </div>
         </div>
 
-        <section className="flex">
-          {tracks.map((track) => (
-            <TrackCard key={track.id} src={track.img} name={track.name} isActive={currentTrack.id === track.id} onClick={() => handleTrackClick(track)} />
-          ))}
+        <section className="flex flex-col items-center">
+          <Swiper
+            modules={[Navigation]}
+            navigation={{ prevEl, nextEl }}
+            spaceBetween={16}
+            slidesPerView={1}
+            breakpoints={{
+              340: { slidesPerView: 2 },
+              768: { slidesPerView: 3 },
+              900: { slidesPerView: 4 },
+              1300: { slidesPerView: 5 },
+            }}
+            className="w-full"
+          >
+            {tracks.map((track) => (
+              <SwiperSlide key={track.id}>
+                <TrackCard key={track.id} src={track.img} name={track.name} isActive={currentTrack.id === track.id} onClick={() => handleTrackClick(track)} />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+          <div className="flex gap-3 mt-(--space-s)">
+            <button ref={setPrevEl} className="text-(--color-neutrals-200) cursor-pointer border border-white py-2 px-3">
+              ◀
+            </button>
+            <button ref={setNextEl} className="text-(--color-neutrals-200) cursor-pointer border border-white py-2 px-3">
+              ▶
+            </button>
+          </div>
         </section>
       </div>
     </div>
