@@ -10,18 +10,18 @@ const FeautredEvents2 = ({ feauturedevents }) => {
   return (
     // AI hjalp mig med at bytte rundt på cardsene rækkefølge
     <div>
-      <div className="relative min-h-[600px] w-full max-w-full lg:max-w-[1500px] lg:mx-auto">
+      <div className="relative min-h-[600px] w-full max-w-full lg:max-w-[1500px] max-h-[1000px] lg:mx-auto my-(--space-l)">
         <img src="/assets/bg/slider_bg_overlay.png" alt="baggrunsbillede med blå farver" className="absolute inset-0 w-full h-full object-cover" />
         <div className="relative flex flex-col items-center mb-6 z-10 pt-8">
           <h1>FEATRED EVENTS</h1>
           <img src="/assets/bottom_line2.png" alt="Billede af pink gradient linje" />
         </div>
 
-        <div className="relative flex flex-col md:flex-row gap-8 items-center justify-center z-20 px-4">
+        <div className="relative flex flex-col md:flex-row gap-14 items-center justify-center z-20 px-4">
           {feauturedevents.map((event) => (
-            <motion.div key={event.id} className="relative w-[350px] md:w-[400px]" initial="rest" whileHover="hover" animate="rest">
+            <motion.div key={event.id} className="relative w-[350px] md:w-[450px]" initial="rest" whileHover="hover" animate="rest">
               <div className="relative overflow-hidden">
-                <Image className="w-[350px] md:w-[400px]" src={`${process.env.NEXT_PUBLIC_API_URL}${event.asset.url}`} alt={event.asset.alt} width={400} height={300} />
+                <Image className="w-[350px] md:w-[450px]" src={`${process.env.NEXT_PUBLIC_API_URL}${event.asset.url}`} alt={event.asset.alt} width={400} height={300} />
                 <motion.div
                   className="absolute inset-0 bg-black/50"
                   variants={{
