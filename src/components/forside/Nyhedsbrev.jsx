@@ -44,10 +44,10 @@ const Newsletter = () => {
   };
 
   const statusColors = {
-    success: "var(--color-green)",
-    duplicate: "var(--color-yellow)",
-    error: "var(--color-red)",
-    invalid: "var(--color-red)",
+    success: "text-green-500",
+    duplicate: "text-yellow-400",
+    error: "text-red-500",
+    invalid: "text-red-500",
   };
 
   // og i JSX:
