@@ -15,6 +15,10 @@ const LeaveAComment = ({ eventId }) => {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState(null);
 
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrors({});
@@ -53,10 +57,6 @@ const LeaveAComment = ({ eventId }) => {
       console.error("Error posting comment:", error);
       setStatus("error");
     }
-  };
-
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
   };
 
   const inputClass = "w-full px-4 py-3 border-2 border-[var(--color-neutrals-200)] bg-transparent placeholder-[var(--color-neutrals-200)] focus:outline-none focus:ring-2 focus:ring-[var(--color-neutrals-200)]";

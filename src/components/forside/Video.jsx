@@ -11,7 +11,7 @@ const Video = () => {
   const [nextEl, setNextEl] = useState(null);
   // ai har hjulpet med at få swiper til at fungere med pilene i bunden da det ikke er swipers standard styling
   return (
-    <div>
+    <div className="w-full max-w-full lg:max-w-[1100px] max-h-[1000px] lg:mx-auto my-(--space-l)">
       <div className="flex flex-col items-center mb-6">
         <h1>LATEST VIDEO</h1>
         <img src="/assets/bottom_line2.png" alt="Billede af pink gradient linje" />

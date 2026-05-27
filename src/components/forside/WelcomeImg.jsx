@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 
 const WelcomeImg = () => {
   return (
-    <div>
+    <div className="w-full max-w-full lg:max-w-[1100px] max-h-[1000px] lg:mx-auto my-(--space-l)">
       <div className="flex flex-col items-center mb-6">
         <h1>WELCOME IN NIGHT CLUB</h1>
         <img src="/assets/bottom_line2.png" alt="Billede af pink gradient linje" />
