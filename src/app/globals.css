@@ -1,8 +1,6 @@
 @import "tailwindcss";
 
 :root {
-  /* ==== Colors ==== */
-  /* PRIMITIVES */
   --color-purple-gradient: oklch(0.7438 0.1818 335.5 / 25%);
   --color-neutrals-100: oklch(0.6434 0 0);
   --color-neutrals-200: oklch(1 0 0);
@@ -15,28 +13,21 @@
 }
 
 @theme {
-  /* TEXT COLOR */
   --color-text: oklch(1 0 0);
   --color-text-muted: oklch(0.6434 0 0);
   --color-text-secondary: oklch(0.6535 0.2419 9.27);
   --color-btn: oklch(0.7438 0.1818 335.5 / 25%);
   --color-background: oklch(0 0 0);
 
-  /* TYPOGRAFI */
-  /* --text-p: 1rem;
-  --text-title: 1.25rem;
-  --text-h1: 1.5rem; */
   --text-p: clamp(1rem, 0.8rem + 0.8vw, 1.15rem);
   --text-title: clamp(1.15rem, 0.9rem + 1.5vw, 1.5rem);
   --text-h1: clamp(1.5rem, 0.8rem + 2vw, 2rem);
   --text-h4: clamp(1.05rem, 0.95rem + 0.6vw, 1.2rem);
 
-  /* RADIUS */
   --radius-btn: 2.625rem;
   --radius-img: 1.25rem;
   --radius-card: 1.25rem;
 
-  /* SPACING */
   --space-3xs: clamp(0.3125rem, 0.3125rem + 0vw, 0.3125rem);
   --space-2xs: clamp(0.5625rem, 0.5313rem + 0.125vw, 0.625rem);
   --space-xs: clamp(0.875rem, 0.8438rem + 0.125vw, 0.9375rem);
@@ -95,7 +86,6 @@ body {
   align-items: flex-start !important;
 }
 
-/* TRACK STYLING */
 .rhap_progress-bar {
   background-color: var(--color-neutrals-200) !important;
   height: 3px !important;
@@ -137,7 +127,6 @@ body {
   padding: 0 !important;
 }
 
-/* POPOVER */
 #popup {
   translate: -100% 0;
   opacity: 0;

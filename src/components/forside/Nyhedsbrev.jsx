@@ -2,7 +2,7 @@
 import Button from "@/components/Button";
 import { z } from "zod";
 import { useState } from "react";
-
+// AI har hjulpet lidt med validering
 const emailSchema = z.object({
   email: z.string().email("Please enter a valid email address."),
 });
@@ -50,7 +50,6 @@ const Newsletter = () => {
     invalid: "text-red-400!",
   };
 
-  // og i JSX:
   {
     status && (
       <p className="text-sm mt-2" style={{ color: statusColors[status.type] }}>

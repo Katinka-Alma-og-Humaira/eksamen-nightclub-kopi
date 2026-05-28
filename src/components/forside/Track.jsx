@@ -88,7 +88,6 @@ const TrackPlayer = () => {
                 loop: <FaShuffle color="white" />,
                 loopOff: <FaShuffle color="gray" />,
               }}
-              // other props here
             />
           </div>
         </div>
