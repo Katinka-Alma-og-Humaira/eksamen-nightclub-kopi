@@ -244,6 +244,15 @@ body {
   overflow: visible !important;
 }
 
+.nav-link[data-active] {
+  anchor-name: --nav-link;
+  overflow: hidden;
+}
+
+.nav-link:hover {
+  anchor-name: --nav-link;
+}
+
 .nav-menu::before {
   content: "";
   position: absolute;
@@ -255,17 +264,8 @@ body {
   transition: 0.2s 0.1s;
 }
 
-.nav-link[data-active] {
-  anchor-name: --nav-link;
-  overflow: hidden;
-}
-
 .nav-link[data-active] > .layer--bottom {
   display: none;
-}
-
-.nav-link:hover {
-  anchor-name: --nav-link;
 }
 
 .nav-menu:has(.nav-link:hover) .nav-link[data-active]:not(:hover) {
