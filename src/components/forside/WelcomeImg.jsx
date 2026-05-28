@@ -1,11 +1,10 @@
 "use client";
 
-import { div } from "framer-motion/client";
 import { motion } from "motion/react";
 
 const WelcomeImg = () => {
   return (
-    <div className="w-full max-w-full lg:max-w-[1100px] max-h-[1000px] lg:mx-auto my-(--space-l)">
+    <div className="w-full max-w-full lg:max-w-[1100px]s lg:mx-auto my-(--space-l)">
       <div className="flex flex-col items-center mb-6">
         <h1>WELCOME IN NIGHT CLUB</h1>
         <img src="/assets/bottom_line2.png" alt="Billede af pink gradient linje" />
@@ -15,8 +14,8 @@ const WelcomeImg = () => {
           <div className="relative group w-[300px] overflow-hidden">
             <img src="/assets/content-img/thumb1.jpg" alt="Billede af bord fra klubben" />
             <div className="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black">
-              <img className="border border-(--color-pink) rounded-xs w-15 p-3 mb-2" src="/assets/icon/favicon.png" alt="fav icon logo" />
-              <h4 className="pb-1 scale-30 group-hover:scale-100 transition-all duration-[1500ms] ease-out">NIGHTCLUB</h4>
+              <img className="border border-(--color-pink) rounded-xs w-15 p-3 mb-(--space-2xs)" src="/assets/icon/favicon.png" alt="fav icon logo" />
+              <h3 className="pb-(--space-3xs) scale-30 group-hover:scale-80 transition-all duration-[1500ms] ease-out">NIGHTCLUB</h3>
               <p className="text-sm! text-center max-w-[35ch] translate-x-10 group-hover:translate-x-0 transition-all duration-[1500ms] ease-out">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nostrum sit repellendus placeat nisi. Quod voluptas explicabo nihil officia. Mollitia sed ab nesciunt corrupti voluptas voluptatum nihil sint dolore repellendus nisi.</p>
             </div>
             <motion.div
@@ -44,8 +43,8 @@ const WelcomeImg = () => {
           <div className="relative group w-[300px] overflow-hidden">
             <img src="/assets/content-img/reastaurant_1.jpg" alt="Mad fra restaurant" />
             <div className="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black">
-              <img className="border border-(--color-pink) rounded-xs w-15 p-3 mb-2" src="/assets/icon/restaurant-icon2.svg" alt="Food from restaurant" />
-              <h3 className="pb-1 scale-30 group-hover:scale-80 transition-all duration-[1500ms] ease-out">RESTAURANT</h3>
+              <img className="border border-(--color-pink) rounded-xs w-15 p-3 mb-(--space-2xs)" src="/assets/icon/restaurant-icon2.svg" alt="Food from restaurant" />
+              <h3 className="pb-(--space-3xs) scale-30 group-hover:scale-80 transition-all duration-[1500ms] ease-out">RESTAURANT</h3>
               <p className="text-sm! text-center max-w-[35ch] translate-x-10 group-hover:translate-x-0 transition-all duration-[1500ms] ease-out">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nostrum sit repellendus placeat nisi. Quod voluptas explicabo nihil officia. Mollitia sed ab nesciunt corrupti voluptas voluptatum nihil sint dolore repellendus nisi.</p>
             </div>
             <motion.div
@@ -73,7 +72,7 @@ const WelcomeImg = () => {
           <div className="relative group w-[300px] overflow-hidden">
             <img src="/assets/content-img/thumb2.jpg" alt="Billede af kvinde i bar" />
             <div className="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black">
-              <img className="border border-(--color-pink) rounded-xs w-15 p-3 mb-2" src="/assets/icon/drink-icon.svg" alt="Food from restaurant" />
+              <img className="border border-(--color-pink) rounded-xs w-15 p-3 mb-(--space-2xs)" src="/assets/icon/drink-icon.svg" alt="Food from restaurant" />
               <h3 className="pb-1 scale-30 group-hover:scale-80 transition-all duration-[1500ms] ease-out">BAR</h3>
               <p className="text-sm! text-center max-w-[35ch] translate-x-10 group-hover:translate-x-0 transition-all duration-[1500ms] ease-out">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nostrum sit repellendus placeat nisi. Quod voluptas explicabo nihil officia. Mollitia sed ab nesciunt corrupti voluptas voluptatum nihil sint dolore repellendus nisi.</p>
             </div>
