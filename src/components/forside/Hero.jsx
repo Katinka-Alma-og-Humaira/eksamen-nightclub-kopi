@@ -3,14 +3,21 @@
 import { motion } from "framer-motion";
 import CustomButton from "@/components/Button";
 import Link from "next/link";
+import { useMemo } from "react";
+import NavBar from "@/components/Navbar";
 
 const Hero = () => {
+  const bgImage = useMemo(() => {
+    const images = ["/assets/bg/header_bg_1.jpg", "/assets/bg/header_bg_2.jpg"];
+    return images[Math.floor(Math.random() * images.length)];
+  }, []);
+
   return (
-    <div className="relative h-screen w-full overflow-hidden  max-w-full lg:max-w-[1500px] max-h-[1000px] lg:mx-auto">
-      <img src="/assets/bg/header_bg_2.jpg" alt="" className="absolute inset-0 w-full h-full object-cover object-center" />
+    <div className="relative h-[calc(100vh-100px)] w-full overflow-clip max-w-full lg:max-w-[1500px] max-h-[1000px] lg:mx-auto flex flex-col">
+      <img src={bgImage} alt="Bg billeder af hero" className="absolute inset-0 w-full h-full object-cover object-center" />
       <div className="absolute inset-0 bg-black/40" />
 
-      <div className="absolute inset-0 flex flex-col justify-center items-center px-6">
+      <div className="relative flex-1 flex flex-col justify-center items-center px-6">
         <div className="block md:hidden">
           <img src="/assets/icon/Logo.svg" alt="Night Club" width={500} height={58} />
         </div>
@@ -35,7 +42,6 @@ const Hero = () => {
           <Link href="/events">
             <CustomButton variant="transparent">VIEW EVENTS</CustomButton>
           </Link>
-
           <Link href="/book-table">
             <CustomButton variant="pinkGradiant">BOOK TABLE</CustomButton>
           </Link>

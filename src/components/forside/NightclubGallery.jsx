@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 
+// AI hjalp en smule med motion
 export default function NightclubGallery({ gallery }) {
   const [selectedIndex, setSelectedIndex] = useState(null);
   const items = gallery.slice(0, 7);
