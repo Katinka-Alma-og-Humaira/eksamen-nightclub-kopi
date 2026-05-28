@@ -75,7 +75,7 @@ const BookATable = ({ events, selectedTable, selectedEventFromBookNow, onReserva
     }
   };
 
-  const inputClass = "w-full px-4 py-3 border-2 border-[var(--color-neutrals-200)] bg-transparent placeholder-[var(--color-neutrals-200)] focus:outline-none focus:ring-2 focus:ring-[var(--color-neutrals-200)]";
+  const inputClass = "w-full px-4 py-3 border-2 border-[var(--color-neutrals-200)] bg-transparent placeholder-[var(--color-neutrals-200)] focus:outline-none focus:ring-2 focus:ring-[var(--color-pink)]";
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
