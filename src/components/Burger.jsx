@@ -1,4 +1,5 @@
 import { GiHamburgerMenu } from "react-icons/gi";
+import Link from "next/link";
 
 const BurgerMenu = () => {
   return (
@@ -27,7 +28,9 @@ const BurgerMenu = () => {
         <div className="absolute top-0 left-0 w-0 h-0" style={{ borderTop: "30px solid var(--color-pink)", borderRight: "30px solid transparent" }} />
         <div className="absolute bottom-0 right-0 w-0 h-0" style={{ borderBottom: "30px solid var(--color-pink)", borderLeft: "30px solid transparent" }} />
 
-        <img src="/assets/icon/Logo_main.svg" alt="Logo" width={200} height={200} />
+        <Link href="/">
+          <img src="/assets/icon/Logo_main.svg" alt="Logo" width={200} height={200} />
+        </Link>
 
         <button popoverTarget="popup" popoverTargetAction="show">
           <GiHamburgerMenu fill="var(--color-white)" size={50} />
