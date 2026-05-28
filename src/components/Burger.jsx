@@ -23,7 +23,7 @@ const BurgerMenu = () => {
       </div>
 
       {/* Navbar */}
-      <div className="md:hidden relative flex justify-between p-7 h-25 w-full border-[var(--color-pink)] border-t-2 border-b-2">
+      <div className="md:hidden sticky top-0 z-50 relative flex justify-between p-7 h-25 w-full border-[var(--color-pink)] border-t-2 border-b-2 bg-[var(--color-black)]">
         <div className="absolute top-0 left-0 w-0 h-0" style={{ borderTop: "30px solid var(--color-pink)", borderRight: "30px solid transparent" }} />
         <div className="absolute bottom-0 right-0 w-0 h-0" style={{ borderBottom: "30px solid var(--color-pink)", borderLeft: "30px solid transparent" }} />
 
