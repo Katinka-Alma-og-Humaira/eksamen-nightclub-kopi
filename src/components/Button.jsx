@@ -8,7 +8,6 @@ const styles = {
 
 const CustomButton = ({ variant, children, onClick }) => (
   <Button className={styles[variant]} onClick={onClick}>
-    {variant === "pinkGradiant" && <span className="absolute top-0 right-0 w-2/3 h-2/3 bg-[radial-gradient(ellipse_at_top_right,_rgba(255,255,255,0.45)_0%,_transparent_30%)] pointer-events-none" />}
     {children}
   </Button>
 );
