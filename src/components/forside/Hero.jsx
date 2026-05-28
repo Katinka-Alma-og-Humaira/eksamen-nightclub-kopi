@@ -3,15 +3,15 @@
 import { motion } from "framer-motion";
 import CustomButton from "@/components/Button";
 import Link from "next/link";
-import { useMemo } from "react";
-import NavBar from "@/components/Navbar";
+import { useState, useEffect } from "react";
 
 const Hero = () => {
-  const bgImage = useMemo(() => {
-    const images = ["/assets/bg/header_bg_1.jpg", "/assets/bg/header_bg_2.jpg"];
-    return images[Math.floor(Math.random() * images.length)];
-  }, []);
+  const [bgImage, setBgImage] = useState("/assets/bg/header_bg_1.jpg");
 
+  useEffect(() => {
+    const images = ["/assets/bg/header_bg_1.jpg", "/assets/bg/header_bg_2.jpg"];
+    setBgImage(images[Math.floor(Math.random() * images.length)]);
+  }, []);
   return (
     <div className="relative h-[calc(100vh-100px)] w-full overflow-clip max-w-full lg:max-w-[1500px] max-h-[1000px] lg:mx-auto flex flex-col">
       <img src={bgImage} alt="Bg billeder af hero" className="absolute inset-0 w-full h-full object-cover object-center" />
