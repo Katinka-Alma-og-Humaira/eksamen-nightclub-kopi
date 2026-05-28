@@ -4,11 +4,9 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import Button from "@/components/Button";
 import Link from "next/link";
-import { div } from "framer-motion/client";
 
 const FeautredEvents2 = ({ feauturedevents }) => {
   return (
-    // AI hjalp mig med at bytte rundt på cardsene rækkefølge
     <div>
       <div className="relative min-h-[600px] w-full max-w-full lg:max-w-[1500px] max-h-[1000px] lg:mx-auto my-(--space-l)">
         <img src="/assets/bg/slider_bg_overlay.png" alt="baggrunsbillede med blå farver" className="absolute inset-0 w-full h-full object-cover" />
@@ -16,7 +14,7 @@ const FeautredEvents2 = ({ feauturedevents }) => {
           <h1>FEATRED EVENTS</h1>
           <img src="/assets/bottom_line2.png" alt="Billede af pink gradient linje" />
         </div>
-
+        {/* AI har hjulpet motion */}
         <div className="relative flex flex-col md:flex-row gap-14 items-center justify-center z-20">
           {feauturedevents.map((event) => (
             <motion.div key={event.id} className="relative w-[350px] md:w-[450px]" initial="rest" whileHover="hover" animate="rest">
