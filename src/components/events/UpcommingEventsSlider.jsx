@@ -10,6 +10,8 @@ const UpcommingEventSlider = ({ events, page, totalPages }) => {
   const handlePage = (newPage) => {
     router.push(`?page=${newPage}`);
   };
+
+  // AI har hjulpet med at lave swiper-funktionen og med at skifte rækkefølgen på hver 2 card
   return (
     <div>
       {events.map((event, index) => (

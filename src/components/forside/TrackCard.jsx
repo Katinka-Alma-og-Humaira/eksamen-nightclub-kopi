@@ -4,6 +4,7 @@ import { FaRegPlayCircle } from "react-icons/fa";
 import { FaRegCirclePause } from "react-icons/fa6";
 import Image from "next/image";
 
+//AI har hjulpet med opsætningen, men motion div kommer fra andre gruppemedlemmmers kode
 const TrackCard = ({ src, name, isActive, onClick }) => {
   return (
     <motion.div className="relative overflow-hidden" initial="rest" whileHover="hover" animate="rest">
