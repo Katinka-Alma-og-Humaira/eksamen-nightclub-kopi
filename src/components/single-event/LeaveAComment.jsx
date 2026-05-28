@@ -60,7 +60,7 @@ const LeaveAComment = ({ eventId }) => {
     }
   };
 
-  const inputClass = "w-full px-4 py-3 border-2 border-[var(--color-neutrals-200)] bg-transparent placeholder-[var(--color-neutrals-200)] focus:outline-none focus:ring-2 focus:ring-[var(--color-neutrals-200)]";
+  const inputClass = "w-full px-4 py-3 border-2 border-[var(--color-neutrals-200)] bg-transparent placeholder-[var(--color-neutrals-200)] focus:outline-none focus:ring-2 focus:ring-[var(--color-pink)]";
 
   return (
     <section className="py-16 text-[var(--color-neutrals-200)] min-[800px]:max-w-6xl min-[1000px]:mx-auto mb-(--space-l)">
