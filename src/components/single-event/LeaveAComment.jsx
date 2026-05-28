@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Button from "@/components/Button";
 import { z } from "zod";
-import { revalidateComments } from "@/app/actions/CommentsActions";
+import { revalidateComments } from "@/components/single-event/CommentsActions";
 
 // AI hjalp med at lave revalidateTag
 const commentSchema = z.object({
