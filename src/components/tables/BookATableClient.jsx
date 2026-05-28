@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Tables from "@/components/tables/Tables";
 import BookATable from "@/components/tables/BookATable";
 
@@ -9,11 +9,22 @@ const BookATableClient = ({ events, reservations, selectedEventFromBookNow }) =>
   const [selectedEventId, setSelectedEventId] = useState(selectedEventFromBookNow);
 
   const handleReservationSuccess = async () => {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/reservations`);
+    const eventParam = selectedEventId ? `?eventId=${selectedEventId}` : "";
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/reservations${eventParam}`);
     const updated = await res.json();
     setCurrentReservations(updated);
     setSelectedTable(null);
   };
+
+  useEffect(() => {
+    if (!selectedEventId) return;
+    const fetchReservations = async () => {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/reservations?eventId=${selectedEventId}`);
+      const updated = await res.json();
+      setCurrentReservations(updated);
+    };
+    fetchReservations();
+  }, [selectedEventId]);
 
   return (
     <section className="max-w-4xl mx-auto px-4 py-16 text-[var(--color-neutrals-200)]">
