@@ -17,7 +17,7 @@ const FeautredEvents2 = ({ feauturedevents }) => {
           <img src="/assets/bottom_line2.png" alt="Billede af pink gradient linje" />
         </div>
 
-        <div className="relative flex flex-col md:flex-row gap-14 items-center justify-center z-20 px-4">
+        <div className="relative flex flex-col md:flex-row gap-14 items-center justify-center z-20">
           {feauturedevents.map((event) => (
             <motion.div key={event.id} className="relative w-[350px] md:w-[450px]" initial="rest" whileHover="hover" animate="rest">
               <div className="relative overflow-hidden">
@@ -31,7 +31,7 @@ const FeautredEvents2 = ({ feauturedevents }) => {
                   transition={{ duration: 0.3 }}
                 />
                 <motion.div
-                  className="absolute bottom-0 left-0 right-0 flex flex-col bg-black p-4"
+                  className="absolute bottom-0 left-0 right-0 flex flex-col bg-black p-(--space-xs)"
                   variants={{
                     rest: { y: "100%" },
                     hover: { y: 0 },
@@ -78,7 +78,7 @@ const FeautredEvents2 = ({ feauturedevents }) => {
                 ></motion.div>
               </div>
 
-              <div className="flex justify-between p-2 bg-[var(--color-pink)]">
+              <div className="flex justify-between p-(--space-2xs) bg-[var(--color-pink)]">
                 <h4>{event.location}</h4>
                 <h4>
                   {new Date(event.date)
