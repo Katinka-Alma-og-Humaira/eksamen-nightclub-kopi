@@ -35,21 +35,23 @@ export default function NightclubGallery({ gallery }) {
   );
 
   return (
-    <div className="flex flex-col items-center w-full lg:max-w-[1500px] max-h-[1000px] lg:mx-auto">
+    <div className="flex flex-col items-center w-full lg:max-w-[1500px] lg:max-h-[1000px] lg:mx-auto">
       <h1 className="text-3xl tracking-[10px] mt-15">NIGHT CLUB</h1>
       <h1 className="text-3xl tracking-[10px] mb-4">GALLERY</h1>
       <img className="mb-15" src="/assets/bottom_line.png" alt="" width={300} height={300} />
 
-      <div className="grid grid-cols-4 w-full">
-        {items.slice(0, 4).map((item, index) => (
-          <GalleryItem key={item.id} item={item} index={index} heightClass="h-60" />
-        ))}
-      </div>
+      <div className="w-full">
+        <div className="grid grid-cols-1 md:grid-cols-4 w-full">
+          {items.slice(0, 4).map((item, index) => (
+            <GalleryItem key={item.id} item={item} index={index} heightClass="h-60" />
+          ))}
+        </div>
 
-      <div className="grid grid-cols-3 w-full">
-        {items.slice(4, 7).map((item, index) => (
-          <GalleryItem key={item.id} item={item} index={index + 4} heightClass="h-80" />
-        ))}
+        <div className="grid grid-cols-1 md:grid-cols-3 w-full">
+          {items.slice(4, 7).map((item, index) => (
+            <GalleryItem key={item.id} item={item} index={index + 4} heightClass="h-80" />
+          ))}
+        </div>
       </div>
 
       <Dialog.Root open={selectedIndex !== null} onOpenChange={(open) => !open && setSelectedIndex(null)}>
