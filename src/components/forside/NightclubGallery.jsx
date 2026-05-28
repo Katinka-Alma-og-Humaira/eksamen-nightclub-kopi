@@ -2,6 +2,7 @@
 import { motion } from "motion/react";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
+import CustomButton from "../Button";
 
 // AI hjalp en smule med motion
 export default function NightclubGallery({ gallery }) {
@@ -60,10 +61,10 @@ export default function NightclubGallery({ gallery }) {
           <Dialog.Content className="fixed z-50 top-[55%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] md:w-[700px] bg-black outline-none overflow-visible">
             {selectedIndex !== null && (
               <>
-                <button onClick={prev} className="absolute -left-8 md:-left-55 top-1/2 -translate-y-1/2 text-white p-3 border border-white/40 bg-transparent">
+                <button onClick={prev} className="absolute -left-8 md:-left-55 top-1/2 -translate-y-1/2 text-white p-3 border border-white/40 bg-transparent  focus:outline-none focus:ring-2 focus:ring-[var(--color-pink)]">
                   ◀
                 </button>
-                <button onClick={next} className="absolute -right-8 md:-right-55 top-1/2 -translate-y-1/2 text-white p-3 border border-white/40 bg-transparent">
+                <button onClick={next} className="absolute -right-8 md:-right-55 top-1/2 -translate-y-1/2 text-white p-3 border border-white/40 bg-transparen  focus:outline-none focus:ring-2 focus:ring-[var(--color-pink)]">
                   ▶
                 </button>
                 <div className="relative">
@@ -73,7 +74,9 @@ export default function NightclubGallery({ gallery }) {
                   <Dialog.Title className="text-lg tracking-widest mb-3">{items[selectedIndex].asset.alt.toUpperCase()}</Dialog.Title>
                   <Dialog.Description className="text-sm text-gray-300 leading-relaxed">{items[selectedIndex].description}</Dialog.Description>
                   <div className="flex justify-end mt-6">
-                    <Dialog.Close className="text-[var(--color-neutrals-200)] tracking-widest text-sm border-b border-t border-white pb-1">READ MORE</Dialog.Close>
+                    <Dialog.Close>
+                      <CustomButton variant="whiteTopBottom">READ MORE</CustomButton>
+                    </Dialog.Close>
                   </div>
                 </div>
               </>
