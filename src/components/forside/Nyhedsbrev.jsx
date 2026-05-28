@@ -16,7 +16,7 @@ const Newsletter = () => {
     const result = emailSchema.safeParse({ email });
 
     if (!result.success) {
-      setStatus({ type: "invalid", message: result.error.errors[0].message });
+      setStatus({ type: "invalid", message: result.error.issues[0].message });
       return;
     }
 
