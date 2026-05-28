@@ -80,12 +80,17 @@ const FeautredEvents2 = ({ feauturedevents }) => {
                 <h4>{event.location}</h4>
                 <h4>
                   {new Date(event.date)
-                    .toLocaleDateString("en-EN", {
+                    .toLocaleString("en-EN", {
                       day: "2-digit",
                       month: "long",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      hour12: false,
                     })
+                    .replace(" at ", " • ")
                     .replace(/\b\w/, (c) => c.toUpperCase())}
                 </h4>
+                {/* AI hjalp til at tilpasse dato og tid */}
               </div>
             </motion.div>
           ))}
