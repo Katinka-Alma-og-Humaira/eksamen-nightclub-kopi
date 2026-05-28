@@ -9,6 +9,7 @@ const WelcomeImg = () => {
         <h1>WELCOME IN NIGHT CLUB</h1>
         <img src="/assets/bottom_line2.png" alt="Billede af pink gradient linje" />
       </div>
+      {/* AI har hjulpet motion */}
       <div className="flex flex-col md:flex-row gap-8 items-center justify-center">
         <motion.div key="1" className="relative w-[300px]" initial="rest" whileHover="hover" animate="rest">
           <div className="relative group w-[300px] overflow-hidden">

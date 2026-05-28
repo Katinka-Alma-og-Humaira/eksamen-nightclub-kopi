@@ -44,7 +44,6 @@ const BookATable = ({ events, selectedTable, selectedEventFromBookNow, onReserva
       setErrors(feltFejl);
       return;
     }
-    // ai hjælp
 
     const selectedEvent = events.find((e) => e.id === Number(form.eventId));
     const date = selectedEvent?.doorsOpen || selectedEvent?.date;
@@ -71,7 +70,6 @@ const BookATable = ({ events, selectedTable, selectedEventFromBookNow, onReserva
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
-    // ændret: kalder onEventChange når brugeren skifter event i dropdown
     if (e.target.name === "eventId") {
       onEventChange?.(Number(e.target.value));
     }
