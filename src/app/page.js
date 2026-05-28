@@ -8,14 +8,22 @@ import Track from "@/components/forside/Track";
 import Video from "@/components/forside/Video";
 import Testimonials from "@/components/forside/Testimonials";
 import Newsletter from "@/components/forside/Nyhedsbrev";
+import { Suspense } from "react";
+import Image from "next/image";
 
 export default function Home() {
   return (
-    <div>
-      <Hero />
-      <div className="sticky top-0 z-50">
-        <NavBar />
-      </div>
+    <div className="min-h-screen">
+      <Suspense
+        fallback={
+          <div className="flex justify-center items-center py-20">
+            <Image src="/assets/loader/madbars.gif" alt="Henter..." width={80} height={80} unoptimized />
+          </div>
+        }
+      >
+        <Hero />
+      </Suspense>
+      <NavBar />
       <BurgerMenu />
       <WelcomeImg />
       <FeautredEvents />
