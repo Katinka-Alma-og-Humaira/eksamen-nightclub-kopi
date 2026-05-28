@@ -1,7 +1,7 @@
 "use client";
 import { z } from "zod";
-import { useState } from "react";
 import Button from "@/components/Button";
+import { useState, useEffect } from "react";
 
 const reservationSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -22,6 +22,14 @@ const BookATable = ({ events, selectedTable, selectedEventFromBookNow, onReserva
     eventId: selectedEventFromBookNow ?? "",
     comment: "",
   });
+
+  useEffect(() => {
+    if (selectedEventFromBookNow) {
+      setForm((prev) => ({ ...prev, eventId: selectedEventFromBookNow }));
+      onEventChange?.(selectedEventFromBookNow);
+    }
+  }, [selectedEventFromBookNow]);
+
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState(null);
 
