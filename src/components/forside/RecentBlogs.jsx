@@ -1,8 +1,9 @@
 import { getUpcommingEvents } from "../events/UpcomingEvent";
 import Image from "next/image";
+import { Suspense } from "react";
 
-const RecentBlogs = async () => {
-  const events = await getUpcommingEvents(); // <-- henter data, ligesom UpcommingEvents.jsx gør
+const RecentBlogsContent = async () => {
+  const events = await getUpcommingEvents();
   const recentEvents = events.slice(0, 3);
 
   return (
@@ -28,6 +29,20 @@ const RecentBlogs = async () => {
         ))}
       </div>
     </div>
+  );
+};
+
+const RecentBlogs = () => {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex justify-center items-center py-20">
+          <Image src="/assets/loader/madbars.gif" alt="Henter..." width={80} height={80} unoptimized />
+        </div>
+      }
+    >
+      <RecentBlogsContent />
+    </Suspense>
   );
 };
 

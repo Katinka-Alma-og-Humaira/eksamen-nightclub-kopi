@@ -7,6 +7,7 @@ import FeautredEvents from "@/components/forside/FeautredEvents";
 import Track from "@/components/forside/Track";
 import Video from "@/components/forside/Video";
 import Testimonials from "@/components/forside/Testimonials";
+import RecentBlogs from "@/components/forside/RecentBlogs";
 import Newsletter from "@/components/forside/Nyhedsbrev";
 import { Suspense } from "react";
 import Image from "next/image";
@@ -31,6 +32,7 @@ export default function Home() {
       <Track />
       <Video />
       <Testimonials />
+      <RecentBlogs />
       <Newsletter />
     </div>
   );

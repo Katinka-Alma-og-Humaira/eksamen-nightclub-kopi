@@ -44,10 +44,10 @@ const Newsletter = () => {
   };
 
   const statusColors = {
-    success: "text-green-500",
-    duplicate: "text-yellow-400",
-    error: "text-red-500",
-    invalid: "text-red-500",
+    success: "text-green-400!",
+    duplicate: "text-yellow-400!",
+    error: "text-red-400!",
+    invalid: "text-red-400!",
   };
 
   // og i JSX:
@@ -60,14 +60,14 @@ const Newsletter = () => {
   }
 
   return (
-    <section className="flex flex-col justify-center items-center gap-3 py-10 m-5">
+    <section className="flex flex-col justify-center items-center gap-3 py-10 m-5 ">
       <h2 className="text-center">WANT THE LATEST NIGHT CLUB NEWS</h2>
 
       <p className="text-center max-w-l text-(--color-neutrals-200)!">
         Subscribe to our newsletter and never miss an <span className="text-(--color-pink)">Event</span>
       </p>
       <div className="flex flex-col sm:flex-row items-center sm:items-end gap-10 mt-10">
-        <input className="border-b-2 border-white outline-none p-2 w-100 placeholder-white text-white" type="email" placeholder="Enter your Email" value={email} onChange={(e) => setEmail(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSubscribe()} disabled={loading} />
+        <input className="border-b-2 border-white outline-none p-2 w-100 placeholder-white text-white focus:outline-none focus:ring-2 focus:ring-(--color-pink)" type="email" placeholder="Enter your Email" value={email} onChange={(e) => setEmail(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleSubscribe()} disabled={loading} />
         <Button variant="whiteTopBottom" onClick={handleSubscribe} disabled={loading}>
           {loading ? "SUBSCRIBING..." : "SUBSCRIBE"}
         </Button>
